@@ -226,7 +226,7 @@ function chooseMineCell(i){
   $('mineStatus').textContent='💥 Нашёл мину! Раунд завершён. Итоговый множитель: '+mineMultiplier().toFixed(2)+'×. Попробуй ещё раз.';
  }else{
   mineState.score++;
-  if(mineState.score===22){mineState.over=true;$('mineStatus').textContent='🏆 Отлично! Ты нашёл все безопасные клетки! Итог: '+mineMultiplier().toFixed(2)+'×';}else $('mineStatus').textContent='✨ Безопасно! Множитель: '+mineMultiplier().toFixed(2)+'×. Продолжай искать.';
+  if(mineState.score===22){mineState.over=true;const points=Math.floor(mineState.score*100*mineMultiplier());s.minePoints+=points;$('mineStatus').textContent='🏆 Все клетки найдены! +'+fmt(points)+' очков за раунд.';render();save();}else $('mineStatus').textContent='✨ Безопасно! Множитель: '+mineMultiplier().toFixed(2)+'×. Продолжай искать.';
   else $('mineStatus').textContent='✨ Безопасно! Продолжай искать.';
  }
  renderMineBoard();
