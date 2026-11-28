@@ -16,29 +16,6 @@
 nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:flex;background:#171717f2;border-top:1px solid #333;padding:10px 8px max(10px,env(safe-area-inset-bottom));backdrop-filter:blur(12px)}nav button{flex:1;min-width:0;background:none;border:0;color:#999;font-size:10px;padding:7px 1px;-webkit-tap-highlight-color:transparent}nav button span{display:block;font-size:21px;margin-bottom:3px}nav button.active{color:var(--gold)}
 .note{text-align:center;color:#777;font-size:11px;margin-top:16px}.upgrade-sub{color:#999;font-size:12px;margin:-6px 0 14px}.profit{display:inline-block;font-weight:1000;font-size:13px;letter-spacing:.3px;background:linear-gradient(90deg,#ffe9a3,#f4bd45,#fff2b0,#d99519,#ffe9a3);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:underline;text-decoration-color:#e9b33f;text-decoration-thickness:2px;text-underline-offset:3px;animation:goldshine 2.8s linear infinite}@keyframes goldshine{to{background-position:220% center}}.biz-level{color:#aaa;font-size:11px;margin-top:5px}
 
-/* Daily rewards */
-.daily-overlay{position:fixed;inset:0;z-index:1000;background:#050505d9;backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px}
-.daily-card{width:min(460px,100%);max-height:90vh;overflow:auto;background:linear-gradient(160deg,#292016,#171411 65%,#101010);border:1px solid #9a6827;border-radius:22px;padding:20px 14px;box-shadow:0 18px 70px #000b,0 0 28px #d58a2633;position:relative}
-.daily-close{position:absolute;right:12px;top:10px;border:1px solid #5b4729;background:#211b13;color:#e9bd69;border-radius:50%;width:30px;height:30px;font-size:18px}
-.daily-title{text-align:center;color:#ffd46b;font-size:19px;font-weight:1000;letter-spacing:1px;margin:5px 25px 5px}
-.daily-subtitle{text-align:center;color:#c5a36b;font-size:11px;letter-spacing:1px;margin-bottom:16px}
-.daily-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
-.daily-cell{min-width:0;background:#211d18;border:1px solid #554125;border-radius:11px;padding:9px 2px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px}
-.daily-cell.current{border:2px solid #ffd15a;background:linear-gradient(180deg,#49351a,#261e14);box-shadow:0 0 12px #e6a52b55}
-.daily-cell.claimed{border-color:#6e8d4b;background:#20291b}
-.daily-day{font-size:9px;color:#c7ae83;font-weight:900;white-space:nowrap}
-.daily-icon{font-size:21px;line-height:1.2}
-.daily-amount{font-size:10px;color:#ffe0a0;font-weight:900;line-height:1.25;overflow-wrap:anywhere}
-.daily-status{font-size:9px;color:#9e9a8d;min-height:11px}
-.daily-cell.claimed .daily-status{color:#a7d47b}
-.daily-timer{margin:16px 0 10px;text-align:center;color:#bba47c;font-size:11px}
-.daily-timer strong{display:block;color:#ffd46b;font-size:24px;letter-spacing:2px;margin-top:3px}
-.daily-claim{width:100%;border:0;border-radius:13px;padding:14px;background:linear-gradient(100deg,#b87920,#ffe078,#d99525);color:#241708;font-weight:1000;font-size:14px;letter-spacing:1px}
-.daily-claim:disabled{background:#39342a;color:#9c927e}
-.daily-foot{text-align:center;color:#8f8067;font-size:10px;margin-top:10px;line-height:1.4}
-@media(max-width:360px){.daily-card{padding:18px 9px}.daily-grid{gap:3px}.daily-cell{padding:8px 1px 7px}.daily-day{font-size:8px}.daily-amount{font-size:9px}.daily-icon{font-size:18px}}
-
-
 /* Free mines puzzle */
 .mine-info{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0}
 .mine-info>div{background:#1b1b1b;border:1px solid #49371f;border-radius:12px;padding:10px 4px;text-align:center}
@@ -124,45 +101,9 @@ nav button{font-size:9px}
 <section class="section" id="profile"><h2>Профиль</h2><div class="upgrade" id="legendProfile"><div class="up-icon">🏆</div><div class="up-info"><b id="legendProfileTitle">Путь к легенде собачек</b><small id="legendProfileText">Дойди до 1000 уровня, чтобы получить легендарное звание!</small></div></div><div class="upgrade"><div class="up-icon">🐶</div><div class="up-info"><b id="playerName">Игрок FNAT1K</b><small>Твой игровой профиль</small></div></div><div class="upgrade"><div class="up-info"><b>Всего нажатий</b><small id="totalTaps">0</small></div></div><div class="upgrade"><div class="up-info"><b>Очки мин</b><small id="minePointsProfile">0</small></div></div><div class="note">Демо-версия. Пока сохранение работает на этом устройстве.</div></section>
 
 </main>
-<div class="daily-overlay" id="dailyOverlay" role="dialog" aria-modal="true" aria-labelledby="dailyTitle">
- <div class="daily-card">
-  <button class="daily-close" id="dailyClose" aria-label="Закрыть">×</button>
-  <div class="daily-title" id="dailyTitle">ЕЖЕДНЕВНАЯ НАГРАДА</div>
-  <div class="daily-subtitle">ТАКСЫ! 🐶 ЗАХОДИ КАЖДЫЙ ДЕНЬ</div>
-  <div class="daily-grid" id="dailyGrid"></div>
-  <div class="daily-timer" id="dailyTimer"></div>
-  <button class="daily-claim" id="dailyClaim">ЗАБРАТЬ НАГРАДУ</button>
-  <div class="daily-foot">Новая награда становится доступна через 24 часа после предыдущего получения</div>
- </div>
-</div>
 <nav><button class="active" data-tab="home"><span>🐕</span>Главная</button><button data-tab="upgrades"><span>🚀</span>Улучшения</button><button data-tab="tasks"><span>🎯</span>Задания</button><button data-tab="mines"><span>💣</span>Игры</button><button data-tab="skins"><span>🐶</span>Скины</button><button data-tab="profile"><span>👤</span>Профиль</button></nav>
 <script>
 (()=>{const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();const key='fnat1k_demo_v1';const defaults={coins:0,tapPower:5,tapLvl:0,taps:0,last:Date.now(),business:{},taksas:0,minePoints:0,claimedTasks:{},ownedSkins:['classic'],activeSkin:'classic'};let s={...defaults};try{s={...s,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){}s.business=s.business||{};s.taksas=s.taksas||0;s.minePoints=Number(s.minePoints)||0;s.tapPower=Math.max(5,Number(s.tapPower)||5);s.claimedTasks=s.claimedTasks||{};s.ownedSkins=s.ownedSkins||['classic'];s.activeSkin=s.activeSkin||'classic';const $=id=>document.getElementById(id);const fmt=n=>Math.floor(n).toLocaleString('ru-RU');
-const dailyRewards=[{type:'taksas',amount:100,icon:'🐶'},{type:'coins',amount:12500,icon:'◈'},{type:'taksas',amount:200,icon:'🐶'},{type:'coins',amount:25000,icon:'◈'},{type:'taksas',amount:400,icon:'🐶'},{type:'coins',amount:50000,icon:'◈'},{type:'taksas',amount:800,icon:'🐶'}];
-const dailyKey='fnat1k_daily_v1';let daily={day:0,lastClaimAt:0};
-try{daily={...daily,...JSON.parse(localStorage.getItem(dailyKey)||'{}')}}catch(e){}
-daily.day=Math.max(0,Math.min(6,Number(daily.day)||0));daily.lastClaimAt=Number(daily.lastClaimAt)||0;
-const dailyWait=86400000;
-function dailyRemaining(){return daily.lastClaimAt?Math.max(0,daily.lastClaimAt+dailyWait-Date.now()):0}
-function dailyClock(ms){const sec=Math.ceil(ms/1000);const h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;return [h,m,s].map(v=>String(v).padStart(2,'0')).join(':')}
-function renderDaily(){
- const grid=$('dailyGrid');if(!grid)return;
- grid.innerHTML=dailyRewards.map((r,i)=>{const claimed=i<daily.day;const current=i===daily.day;return '<div class="daily-cell '+(claimed?'claimed':current?'current':'')+'"><div class="daily-day">ДЕНЬ '+(i+1)+'</div><div class="daily-icon">'+r.icon+'</div><div class="daily-amount">'+fmt(r.amount)+'</div><div class="daily-status">'+(claimed?'✓ Получено':current?'Текущая':'🔒')+'</div></div>'}).join('');
- const remaining=dailyRemaining();const ready=remaining===0;
- $('dailyTimer').innerHTML=ready?'НАГРАДА ДОСТУПНА!':'СЛЕДУЮЩАЯ НАГРАДА ЧЕРЕЗ<strong>'+dailyClock(remaining)+'</strong>';
- $('dailyClaim').disabled=!ready;
- $('dailyClaim').textContent=ready?'ЗАБРАТЬ НАГРАДУ':'УЖЕ ПОЛУЧЕНО — ЖДИ';
-}
-function claimDaily(){
- if(dailyRemaining()>0)return;
- const r=dailyRewards[daily.day];
- if(r.type==='coins')s.coins+=r.amount;else s.taksas+=r.amount;
- daily.lastClaimAt=Date.now();daily.day=(daily.day+1)%7;
- localStorage.setItem(dailyKey,JSON.stringify(daily));render();save();renderDaily();
- tg?.HapticFeedback?.notificationOccurred('success');
- $('dailyClaim').textContent='НАГРАДА ПОЛУЧЕНА ✓';$('dailyClaim').disabled=true;
-}
-
 const businesses=[
 {name:'CEO криптобиржи',icon:'👔',desc:'Ты управляешь собственной криптобиржей.'},
 {name:'Торговый терминал',icon:'📈',desc:'Профессиональная площадка для сделок.'},
@@ -233,13 +174,6 @@ function chooseMineCell(i){
 }
 function floatCoin(){const el=document.createElement('b');el.className='float';el.textContent='+'+s.tapPower;el.style.left=(35+Math.random()*35)+'%';el.style.top='35%';$('dogZone').append(el);setTimeout(()=>el.remove(),800)}
 
-$('dailyClaim').addEventListener('click',claimDaily);
-$('mineBoard').addEventListener('click',e=>{const cell=e.target.closest('[data-mine-cell]');if(cell)chooseMineCell(Number(cell.dataset.mineCell))});
-$('mineNew').addEventListener('click',startMineRound);$('mineCashout').addEventListener('click',()=>{if(mineState.over||mineState.score===0)return;const points=Math.floor(mineState.score*100*mineMultiplier());s.minePoints+=points;mineState.over=true;$('mineStatus').textContent='🏆 Результат зафиксирован: +'+fmt(points)+' очков!';renderMineBoard();render();save()});
-startMineRound();
-$('dailyClose').addEventListener('click',()=>{$('dailyOverlay').style.display='none'});
-$('dailyOverlay').addEventListener('click',e=>{if(e.target===$('dailyOverlay'))$('dailyOverlay').style.display='none'});
-renderDaily();
 $('tap').addEventListener('click',()=>{s.coins+=s.tapPower;s.taps++;tg?.HapticFeedback?.impactOccurred('light');floatCoin();render();save()});
 function buy(cost,fn){if(s.coins<cost){tg?.showAlert?.('Пока недостаточно монет!');return}s.coins-=cost;fn();render();save()}
 $('businessUpgrades').addEventListener('click',e=>{const btn=e.target.closest('[data-buy]');if(!btn)return;const i=Number(btn.dataset.buy);const level=s.business[i]||0;const cost=Math.floor(250*Math.pow(1.65,i)*Math.pow(1.55,level));buy(cost,()=>{s.business[i]=level+1})});
@@ -250,6 +184,6 @@ $('taskList').addEventListener('click',e=>{const btn=e.target.closest('[data-tas
 $('buyTap')?.remove();
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));$('dogZone').style.display=b.dataset.tab==='home'?'flex':'none';document.querySelector('.stats').style.display=b.dataset.tab==='home'?'flex':'none';});
 const elapsed=Math.max(0,Date.now()-s.last);s.coins+=Math.floor(elapsed/3600000*income());
-setInterval(()=>{renderDaily();const earned=income()/3600;if(earned>0){s.coins+=earned;render();save()}},1000);
+setInterval(()=>{const earned=income()/3600;if(earned>0){s.coins+=earned;render();save()}},1000);
 render();save()})();
 </script></body></html>
