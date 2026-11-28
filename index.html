@@ -66,7 +66,7 @@ $('tap').addEventListener('click',()=>{s.coins+=s.tapPower;s.taps++;tg?.HapticFe
 function buy(cost,fn){if(s.coins<cost){tg?.showAlert?.('Пока недостаточно монет!');return}s.coins-=cost;fn();render();save()}
 $('businessUpgrades').addEventListener('click',e=>{const btn=e.target.closest('[data-buy]');if(!btn)return;const i=Number(btn.dataset.buy);const level=s.business[i]||0;const cost=Math.floor(250*Math.pow(1.65,i)*Math.pow(1.55,level));buy(cost,()=>{s.business[i]=level+1})});
 $('buyTap')?.remove();
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));$('dogZone').style.display=b.dataset.tab==='home'?'grid':'none';document.querySelector('.stats').style.display=b.dataset.tab==='home'?'flex':'none';});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));$('dogZone').style.display=b.dataset.tab==='home'?'flex':'none';document.querySelector('.stats').style.display=b.dataset.tab==='home'?'flex':'none';});
 const elapsed=Math.max(0,Date.now()-s.last);s.coins+=Math.floor(elapsed/3600000*income());
 setInterval(()=>{const earned=income()/3600;if(earned>0){s.coins+=earned;render();save()}},1000);
 render();save()})();
