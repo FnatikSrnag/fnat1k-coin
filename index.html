@@ -206,7 +206,8 @@ $('businessUpgrades').innerHTML=businesses.map((b,i)=>{const level=s.business[i]
 }
 
 let mineState={mines:[],revealed:[],score:0,over:false};
-function mineMultiplier(){return Math.min(2.20,1+mineState.score*0.035+mineState.score*mineState.score*0.0015)}\nfunction startMineRound(){
+function mineMultiplier(){return Math.min(2.20,1+mineState.score*0.035+mineState.score*mineState.score*0.0015)}
+function startMineRound(){
  mineState={mines:[],revealed:[],score:0,over:false};
  while(mineState.mines.length<3){const n=Math.floor(Math.random()*25);if(!mineState.mines.includes(n))mineState.mines.push(n)}
  renderMineBoard();$('mineStatus').textContent='Найди 22 безопасные клетки. Осторожно: на поле 3 мины!';
