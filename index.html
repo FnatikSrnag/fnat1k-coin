@@ -38,28 +38,88 @@ nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,
 .daily-foot{text-align:center;color:#8f8067;font-size:10px;margin-top:10px;line-height:1.4}
 @media(max-width:360px){.daily-card{padding:18px 9px}.daily-grid{gap:3px}.daily-cell{padding:8px 1px 7px}.daily-day{font-size:8px}.daily-amount{font-size:9px}.daily-icon{font-size:18px}}
 
+
+/* Free mines puzzle */
+.mine-info{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0}
+.mine-info>div{background:#1b1b1b;border:1px solid #49371f;border-radius:12px;padding:10px 4px;text-align:center}
+.mine-info small{display:block;color:#b59b70;font-size:9px;letter-spacing:.5px}
+.mine-info b{display:block;color:#ffd46b;font-size:16px;margin-top:5px}
+.mine-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:10px;background:#17130f;border:1px solid #6d4a20;border-radius:17px;box-shadow:inset 0 0 22px #0008}
+.mine-cell{aspect-ratio:1;border:1px solid #8e632b;border-radius:10px;background:linear-gradient(145deg,#d99a3b,#92551f);color:#fff4d8;font-size:22px;font-weight:900;box-shadow:inset 0 2px 2px #fff5,0 3px 0 #583416;transition:transform .1s,filter .1s}
+.mine-cell:active{transform:translateY(2px);box-shadow:inset 0 2px 3px #0005}
+.mine-cell.safe{background:linear-gradient(145deg,#314a32,#1d2c20);border-color:#6a9c5e;color:#baf19c;box-shadow:inset 0 2px 5px #0005}
+.mine-cell.mine{background:linear-gradient(145deg,#74372d,#351815);border-color:#c66a4d;color:#ffd0b5}
+.mine-cell:disabled{opacity:1}
+.mine-status{text-align:center;min-height:42px;padding:12px 4px;color:#e5c78e;font-size:13px;font-weight:800}
+.mine-new{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(100deg,#b87920,#ffe078,#d99525);color:#241708;font-weight:1000;letter-spacing:1px}
+.mine-note{text-align:center;color:#8f8067;font-size:10px;line-height:1.4;margin-top:10px}
+nav button{font-size:9px}
+
 </style></head>
 <body><main class="app">
 <div class="brand">FNAT1K COIN</div>
 <div class="balance"><small>ТВОЙ БАЛАНС</small><div class="coins"><span class="coin">◈</span> <span id="balance">0</span></div><div class="dog-balance"><span>🐶</span> <span id="dogCurrency">0</span> <small>ТАКСЫ</small></div></div>
 <div class="stats"><div class="stat"><b id="perTap">+1</b><small>ЗА ТАП</small></div><div class="stat"><b id="passive">0/ч</b><small>АВТОДОХОД</small></div><div class="stat"><b id="level">1</b><small>УРОВЕНЬ</small></div></div>
 <div class="dog-zone" id="dogZone"><div class="level-widget"><div class="level-meta"><span>УРОВЕНЬ ТАКСЫ</span><span class="level-number" id="dogLevel">1</span></div><div class="level-track"><div class="level-fill" id="levelFill"></div></div><div class="level-meta" style="margin-top:5px;margin-bottom:0"><span id="levelTaps">0 / 100 тапов</span><span id="nextLevel">до следующего уровня</span></div></div><button class="dog" id="tap" aria-label="Нажми на таксу">
-<svg viewBox="0 0 300 300" role="img" aria-label="Мультяшная коричневая такса">
-<defs><linearGradient id="fur" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#e6a14e"/><stop offset="1" stop-color="#8b451f"/></linearGradient><linearGradient id="belly" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffd18a"/><stop offset="1" stop-color="#c77b3c"/></linearGradient></defs>
-<ellipse cx="153" cy="266" rx="82" ry="13" fill="#000" opacity=".35"/>
-<!-- tail --> <path d="M225 168 Q275 145 267 190 Q261 210 244 197" fill="none" stroke="#9b542b" stroke-width="17" stroke-linecap="round"/>
-<!-- body --> <path d="M65 150 Q75 113 130 118 L218 137 Q239 150 224 204 Q213 231 167 225 L79 211 Q48 199 65 150Z" fill="url(#fur)" stroke="#713918" stroke-width="4"/>
-<ellipse cx="149" cy="188" rx="60" ry="29" fill="url(#belly)" opacity=".8"/>
-<!-- legs --> <path d="M82 201 L78 250 Q76 263 93 263 L112 263 Q121 258 113 247 L119 213Z" fill="#9b542b" stroke="#713918" stroke-width="4"/><path d="M181 210 L185 251 Q183 263 201 263 L218 263 Q226 256 216 246 L214 204Z" fill="#9b542b" stroke="#713918" stroke-width="4"/>
-<!-- neck/head --> <path d="M65 151 Q42 128 53 89 Q68 51 115 56 Q153 59 159 99 L145 157Z" fill="url(#fur)" stroke="#713918" stroke-width="4"/>
-<!-- ears --> <path d="M64 82 Q15 54 28 126 Q34 154 66 137Z" fill="#713918"/><path d="M131 76 Q169 44 175 103 Q174 137 145 139Z" fill="#713918"/>
-<!-- muzzle --> <ellipse cx="104" cy="126" rx="43" ry="30" fill="#e9b36f"/><ellipse cx="112" cy="136" rx="27" ry="18" fill="#f3c98d"/>
-<ellipse cx="113" cy="119" rx="8" ry="7" fill="#17100c"/><ellipse cx="82" cy="101" rx="7" ry="9" fill="#17100c"/><circle cx="84" cy="98" r="2.5" fill="#fff"/><ellipse cx="125" cy="101" rx="7" ry="9" fill="#17100c"/><circle cx="127" cy="98" r="2.5" fill="#fff"/><path d="M91 145 Q108 158 126 143" fill="none" stroke="#67331d" stroke-width="3" stroke-linecap="round"/>
-<!-- Outfit changes with level --> <g id="dogOutfit"><path d="M58 157 Q93 174 148 157 L145 172 Q95 191 61 171Z" fill="#d63f36"/><circle cx="112" cy="178" r="8" fill="#f5c451" stroke="#8a5a18" stroke-width="2"/></g>
-<g id="skinAccessory"></g></svg></button><div class="tap-hint">НАЖИМАЙ НА ТАКСУ</div></div>
+<svg viewBox="0 0 320 300" role="img" aria-label="Иллюстрированная коричневая такса">
+<defs>
+ <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd18a"/><stop offset=".42" stop-color="#c87937"/><stop offset="1" stop-color="#713817"/></linearGradient>
+ <linearGradient id="coatLight" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffe2b0"/><stop offset="1" stop-color="#bd7137"/></linearGradient>
+ <linearGradient id="ear" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8d4827"/><stop offset="1" stop-color="#482219"/></linearGradient>
+ <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff7652"/><stop offset="1" stop-color="#b92d28"/></linearGradient>
+ <radialGradient id="shine" cx=".35" cy=".2" r=".8"><stop stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<ellipse cx="169" cy="270" rx="119" ry="15" fill="#000" opacity=".3" filter="url(#softShadow)"/>
+<!-- long dachshund body -->
+<path d="M111 153 Q153 126 222 145 Q270 157 270 202 Q268 239 222 244 L118 232 Q83 219 85 185 Q88 163 111 153Z" fill="url(#coat)" stroke="#6b351b" stroke-width="4"/>
+<path d="M119 177 Q179 152 249 177 Q263 194 248 219 Q208 239 130 216Z" fill="url(#coatLight)" opacity=".8"/>
+<path d="M259 169 Q303 142 300 182 Q296 205 275 198" fill="none" stroke="#8e4a27" stroke-width="13" stroke-linecap="round"/>
+<!-- short legs -->
+<path d="M116 211 L109 252 Q107 267 126 268 L148 267 Q158 262 148 250 L153 218Z" fill="url(#coat)" stroke="#6b351b" stroke-width="4"/>
+<path d="M209 220 L211 254 Q209 269 229 269 L249 268 Q259 262 248 249 L247 218Z" fill="url(#coat)" stroke="#6b351b" stroke-width="4"/>
+<path d="M112 256 Q128 264 149 256 M213 257 Q231 264 251 256" fill="none" stroke="#f4c18a" stroke-width="3" opacity=".8"/>
+<!-- neck -->
+<path d="M69 145 Q74 115 119 111 L159 154 L145 210 Q104 219 79 190Z" fill="url(#coat)" stroke="#6b351b" stroke-width="4"/>
+<!-- floppy ears behind head -->
+<path d="M81 79 Q36 45 31 102 Q26 151 69 168 Q91 153 94 119Z" fill="url(#ear)" stroke="#542717" stroke-width="4"/>
+<path d="M145 71 Q184 37 194 88 Q201 139 162 157 Q141 140 139 111Z" fill="url(#ear)" stroke="#542717" stroke-width="4"/>
+<path d="M48 99 Q53 79 76 91 Q88 116 71 143 Q50 132 48 99Z" fill="#b96b4a" opacity=".65"/>
+<path d="M159 92 Q178 70 185 102 Q186 128 163 141 Q151 120 159 92Z" fill="#b96b4a" opacity=".55"/>
+<!-- oversized expressive head -->
+<path d="M62 112 Q51 69 85 43 Q118 17 153 45 Q184 70 168 126 Q158 166 112 172 Q73 164 62 112Z" fill="url(#coat)" stroke="#6b351b" stroke-width="4"/>
+<path d="M71 83 Q83 43 118 39 Q153 36 169 79 Q144 62 120 68 Q91 66 71 83Z" fill="url(#shine)"/>
+<!-- muzzle and cheeks -->
+<ellipse cx="117" cy="132" rx="53" ry="37" fill="url(#coatLight)"/>
+<ellipse cx="91" cy="139" rx="23" ry="18" fill="#f3c58f" opacity=".9"/>
+<ellipse cx="139" cy="139" rx="24" ry="18" fill="#f3c58f" opacity=".9"/>
+<!-- eyes -->
+<ellipse cx="91" cy="99" rx="11" ry="14" fill="#21130e"/>
+<ellipse cx="139" cy="99" rx="11" ry="14" fill="#21130e"/>
+<ellipse cx="94" cy="94" rx="4" ry="5" fill="#fff"/>
+<ellipse cx="142" cy="94" rx="4" ry="5" fill="#fff"/>
+<path d="M78 80 Q91 72 103 81 M126 81 Q140 72 152 81" fill="none" stroke="#713817" stroke-width="4" stroke-linecap="round"/>
+<!-- nose and smile -->
+<ellipse cx="116" cy="126" rx="12" ry="9" fill="#24140f"/>
+<ellipse cx="112" cy="123" rx="4" ry="2.5" fill="#fff" opacity=".7"/>
+<path d="M116 135 Q114 151 99 151 M116 135 Q120 151 136 149" fill="none" stroke="#713817" stroke-width="3" stroke-linecap="round"/>
+<path d="M83 153 Q96 166 111 160 M143 158 Q154 163 164 151" fill="none" stroke="#fff0d6" stroke-width="3" opacity=".55" stroke-linecap="round"/>
+<!-- classic red hoodie, replaced completely by selected skin -->
+<g id="dogOutfit"><path d="M72 159 Q111 184 160 157 L154 207 Q117 224 82 204Z" fill="url(#shirt)" stroke="#76251f" stroke-width="4"/><path d="M103 169 L119 181 L136 168 L129 204 L111 204Z" fill="#ffe2b0" opacity=".9"/><circle cx="119" cy="188" r="5" fill="#f6c64e"/></g>
+<g id="skinAccessory"></g>
+</svg></button><div class="tap-hint">НАЖИМАЙ НА ТАКСУ</div></div>
 
 <section class="section" id="upgrades"><h2>Бизнес-империя таксы</h2><p class="upgrade-sub">Развивай свою криптоимперию и увеличивай доход.</p><div id="businessUpgrades"></div></section>
 <section class="section" id="skins"><h2>🐕 Скины таксы</h2><p class="upgrade-sub">Открывай образы, собирай коллекцию и выбирай любимый скин.</p><div id="skinList"></div></section><section class="section" id="tasks"><h2>Задания</h2><p class="upgrade-sub">Выполняй задания и получай таксы — особую валюту для редких скинов.</p><div id="taskList"></div></section>
+<section class="section" id="mines">
+ <h2>💣 Поле мин</h2>
+ <p class="upgrade-sub">Найди безопасные клетки на поле 5×5. Здесь нет ставок и потери монет — только очки за раунд.</p>
+ <div class="mine-info"><div><small>МИНЫ</small><b>3</b></div><div><small>БЕЗОПАСНЫЕ КЛЕТКИ</small><b id="mineSafeCount">0 / 22</b></div><div><small>ОЧКИ РАУНДА</small><b id="mineScore">0</b></div></div>
+ <div class="mine-board" id="mineBoard" aria-label="Игровое поле 5 на 5"></div>
+ <div class="mine-status" id="mineStatus">Нажми на любую клетку, чтобы начать!</div>
+ <button class="mine-new" id="mineNew">НОВЫЙ РАУНД</button>
+ <p class="mine-note">Каждый раунд начинается заново. Очки не обмениваются на монеты и не покупаются.</p>
+</section>
 <section class="section" id="profile"><h2>Профиль</h2><div class="upgrade"><div class="up-icon">🐶</div><div class="up-info"><b id="playerName">Игрок FNAT1K</b><small>Твой игровой профиль</small></div></div><div class="upgrade"><div class="up-info"><b>Всего нажатий</b><small id="totalTaps">0</small></div></div><div class="note">Демо-версия. Пока сохранение работает на этом устройстве.</div></section>
 
 </main>
@@ -74,7 +134,7 @@ nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,
   <div class="daily-foot">Новая награда становится доступна через 24 часа после предыдущего получения</div>
  </div>
 </div>
-<nav><button class="active" data-tab="home"><span>🐕</span>Главная</button><button data-tab="upgrades"><span>🚀</span>Улучшения</button><button data-tab="tasks"><span>🎯</span>Задания</button><button data-tab="skins"><span>🐶</span>Скины</button><button data-tab="profile"><span>👤</span>Профиль</button></nav>
+<nav><button class="active" data-tab="home"><span>🐕</span>Главная</button><button data-tab="upgrades"><span>🚀</span>Улучшения</button><button data-tab="tasks"><span>🎯</span>Задания</button><button data-tab="mines"><span>💣</span>Игры</button><button data-tab="skins"><span>🐶</span>Скины</button><button data-tab="profile"><span>👤</span>Профиль</button></nav>
 <script>
 (()=>{const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();const key='fnat1k_demo_v1';const defaults={coins:0,tapPower:1,tapLvl:0,taps:0,last:Date.now(),business:{},taksas:0,claimedTasks:{},ownedSkins:['classic'],activeSkin:'classic'};let s={...defaults};try{s={...s,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){}s.business=s.business||{};s.taksas=s.taksas||0;s.claimedTasks=s.claimedTasks||{};s.ownedSkins=s.ownedSkins||['classic'];s.activeSkin=s.activeSkin||'classic';const $=id=>document.getElementById(id);const fmt=n=>Math.floor(n).toLocaleString('ru-RU');
 const dailyRewards=[{type:'taksas',amount:100,icon:'🐶'},{type:'coins',amount:12500,icon:'◈'},{type:'taksas',amount:200,icon:'🐶'},{type:'coins',amount:25000,icon:'◈'},{type:'taksas',amount:400,icon:'🐶'},{type:'coins',amount:50000,icon:'◈'},{type:'taksas',amount:800,icon:'🐶'}];
@@ -138,15 +198,43 @@ const skins=[
 function save(){s.last=Date.now();localStorage.setItem(key,JSON.stringify(s))}
 function outfitMarkup(level){if(level>=100)return '<path d="M70 145 Q38 165 49 240 L88 218 L105 250 L123 218 L164 242 Q171 180 145 146Z" fill="#d92e32" stroke="#762027" stroke-width="4"/><path d="M70 145 Q105 166 145 145 L148 175 Q108 193 64 174Z" fill="#1766c1" stroke="#123b79" stroke-width="4"/><path d="M96 165 L112 180 L128 165 L120 210 L104 210Z" fill="#f4d447" stroke="#9d7620" stroke-width="2"/><path d="M91 154 L112 170 L133 154" fill="none" stroke="#fff" stroke-width="5"/>';if(level>=60)return '<path d="M62 151 Q102 174 149 151 L143 220 Q105 239 70 216Z" fill="#18263c" stroke="#0a1424" stroke-width="4"/><path d="M83 154 L108 176 L95 197 L72 164Z" fill="#fff"/><path d="M130 154 L108 176 L122 197 L145 164Z" fill="#fff"/><path d="M106 174 L116 174 L121 216 L111 226 L101 216Z" fill="#d52d36"/><path d="M106 174 L116 174 L119 184 L111 190 L103 184Z" fill="#f5c451"/>';if(level>=45)return '<path d="M62 151 Q102 174 149 151 L143 220 Q105 239 70 216Z" fill="#17191e" stroke="#090a0d" stroke-width="4"/><path d="M83 154 L108 176 L95 197 L72 164Z" fill="#fff"/><path d="M130 154 L108 176 L122 197 L145 164Z" fill="#fff"/><path d="M106 174 L116 174 L121 216 L111 226 L101 216Z" fill="#c52d36"/>';if(level>=20)return '<path d="M62 151 Q102 174 149 151 L143 220 Q105 239 70 216Z" fill="#f2eee4" stroke="#b8aa91" stroke-width="4"/><path d="M83 154 L108 176 L95 188 L72 164Z" fill="#fff"/><path d="M130 154 L108 176 L122 188 L145 164Z" fill="#fff"/><path d="M58 157 Q93 174 148 157 L145 172 Q95 191 61 171Z" fill="#d63f36"/><circle cx="112" cy="178" r="8" fill="#f5c451" stroke="#8a5a18" stroke-width="2"/>';return '<path d="M58 157 Q93 174 148 157 L145 172 Q95 191 61 171Z" fill="#d63f36"/><circle cx="112" cy="178" r="8" fill="#f5c451" stroke="#8a5a18" stroke-width="2"/>'}function render(){ $('balance').textContent=fmt(s.coins);$('perTap').textContent='+'+s.tapPower;$('passive').textContent=fmt(income())+'/ч';const lvl=dogLevel();const progress=s.taps%100;$('level').textContent=lvl;$('dogLevel').textContent=lvl;$('levelFill').style.width=progress+'%';$('levelTaps').textContent=progress+' / 100 тапов';$('nextLevel').textContent='ещё '+(100-progress)+' до уровня';$('dogOutfit').innerHTML=outfitMarkup(lvl);$('dogCurrency').textContent=fmt(s.taksas);$('totalTaps').textContent=fmt(s.taps);$('playerName').textContent=tg?.initDataUnsafe?.user?.first_name||'Игрок FNAT1K';
 
-const active=skins.find(x=>x.id===s.activeSkin)||{filter:'none',accessory:''};$('tap').querySelector('svg').style.filter=active.filter;$('skinAccessory').innerHTML=active.accessory;
+const active=skins.find(x=>x.id===s.activeSkin)||{filter:'none',accessory:''};$('tap').querySelector('svg').style.filter=active.filter;$('dogOutfit').innerHTML=s.activeSkin==='classic'?outfitMarkup(lvl):'';$('skinAccessory').innerHTML=active.accessory;
 $('skinList').innerHTML=skins.map(skin=>{const owned=s.ownedSkins.includes(skin.id);const unlocked=skin.type!=='level'||lvl>=skin.level;const price=skin.type==='coin'?'◈ '+fmt(skin.cost):'🐶 '+fmt(skin.cost);const action=owned?(s.activeSkin===skin.id?'Выбран':'Надеть'):!unlocked?'🔒 Уровень '+skin.level:skin.type==='level'?'Открыт':'Купить '+price;return '<div class="upgrade"><div class="up-icon">'+skin.icon+'</div><div class="up-info"><b>'+skin.name+'</b><small>'+(skin.type==='level'?'Награда за '+skin.level+' уровень':skin.type==='coin'?'Покупка за монеты':'Редкий скин за таксы')+'</small><div class="biz-level">'+(owned?'В коллекции':!unlocked?'Пока заблокирован':skin.type==='level'?'Доступен по уровню':'Стоимость: '+price)+'</div></div><button class="buy" data-skin="'+skin.id+'" '+(!owned&&!unlocked?'disabled':'')+'>'+action+'</button></div>'}).join('');
 const tasks=[{id:'t50',count:50,reward:1},{id:'t100',count:100,reward:2},{id:'t1k',count:1000,reward:20},{id:'t5k',count:5000,reward:100},{id:'t10k',count:10000,reward:200}];
 $('taskList').innerHTML=tasks.map(t=>{const done=s.taps>=t.count,claimed=!!s.claimedTasks[t.id];return '<div class="upgrade"><div class="up-icon">🐾</div><div class="up-info"><b>'+fmt(t.count)+' тапов</b><small>Награда: 🐶 '+t.reward+' такс</small><div class="biz-level">'+fmt(Math.min(s.taps,t.count))+' / '+fmt(t.count)+'</div></div><button class="buy" data-task="'+t.id+'" '+(!done||claimed?'disabled':'')+'>'+(claimed?'Получено':done?'Забрать':'В процессе')+'</button></div>'}).join('');
 $('businessUpgrades').innerHTML=businesses.map((b,i)=>{const level=s.business[i]||0;const cost=Math.floor(250*Math.pow(1.65,i)*Math.pow(1.55,level));const reward=rewardFor(i,level);return '<div class="upgrade"><div class="up-icon">'+b.icon+'</div><div class="up-info"><b>'+b.name+'</b><small>'+b.desc+'</small><div class="profit">+'+fmt(reward)+' К ПРИБЫЛИ / ЧАС</div><div class="biz-level">Уровень '+level+'</div></div><button class="buy" data-buy="'+i+'">◈ '+fmt(cost)+'</button></div>'}).join('');
 }
+
+let mineState={mines:[],revealed:[],score:0,over:false};
+function startMineRound(){
+ mineState={mines:[],revealed:[],score:0,over:false};
+ while(mineState.mines.length<3){const n=Math.floor(Math.random()*25);if(!mineState.mines.includes(n))mineState.mines.push(n)}
+ renderMineBoard();$('mineStatus').textContent='Найди 22 безопасные клетки. Осторожно: на поле 3 мины!';
+}
+function renderMineBoard(){
+ const board=$('mineBoard');if(!board)return;
+ board.innerHTML=Array.from({length:25},(_,i)=>{const shown=mineState.revealed.includes(i),mine=mineState.mines.includes(i)&&shown;const safe=shown&&!mine;return '<button class="mine-cell '+(mine?'mine':safe?'safe':'')+'" data-mine-cell="'+i+'" '+(shown||mineState.over?'disabled':'')+' aria-label="Клетка '+(i+1)+'">'+(mine?'💣':safe?'✓':'?')+'</button>'}).join('');
+ $('mineSafeCount').textContent=mineState.score+' / 22';$('mineScore').textContent=mineState.score;
+}
+function chooseMineCell(i){
+ if(mineState.over||mineState.revealed.includes(i))return;
+ mineState.revealed.push(i);
+ if(mineState.mines.includes(i)){
+  mineState.over=true;mineState.mines.forEach(n=>{if(!mineState.revealed.includes(n))mineState.revealed.push(n)});
+  $('mineStatus').textContent='💥 Нашёл мину! Раунд завершён. Попробуй ещё раз.';
+ }else{
+  mineState.score++;
+  if(mineState.score===22){mineState.over=true;$('mineStatus').textContent='🏆 Отлично! Ты нашёл все безопасные клетки!';}
+  else $('mineStatus').textContent='✨ Безопасно! Продолжай искать.';
+ }
+ renderMineBoard();
+}
 function floatCoin(){const el=document.createElement('b');el.className='float';el.textContent='+'+s.tapPower;el.style.left=(35+Math.random()*35)+'%';el.style.top='35%';$('dogZone').append(el);setTimeout(()=>el.remove(),800)}
 
 $('dailyClaim').addEventListener('click',claimDaily);
+$('mineBoard').addEventListener('click',e=>{const cell=e.target.closest('[data-mine-cell]');if(cell)chooseMineCell(Number(cell.dataset.mineCell))});
+$('mineNew').addEventListener('click',startMineRound);
+startMineRound();
 $('dailyClose').addEventListener('click',()=>{$('dailyOverlay').style.display='none'});
 $('dailyOverlay').addEventListener('click',e=>{if(e.target===$('dailyOverlay'))$('dailyOverlay').style.display='none'});
 renderDaily();
