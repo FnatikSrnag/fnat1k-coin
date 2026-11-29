@@ -1,0 +1,121 @@
+import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
+
+function safeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+async function verifyTelegramInitData(initData: string, botToken: string) {
+  if (!initData || initData.length > 10000) throw new Error("Missing Telegram initData");
+  const params = new URLSearchParams(initData);
+  const receivedHash = params.get("hash");
+  if (!receivedHash) throw new Error("Missing Telegram hash");
+  params.delete("hash");
+
+  const authDate = Number(params.get("auth_date"));
+  const now = Math.floor(Date.now() / 1000);
+  if (!Number.isFinite(authDate) || authDate > now + 300 || now - authDate > 86400) {
+    throw new Error("Expired Telegram initData");
+  }
+
+  const checkString = [...params.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([key, value]) => `${key}=${value}`)
+    .join("\n");
+
+  const encoder = new TextEncoder();
+  const webAppKey = await crypto.subtle.importKey(
+    "raw", encoder.encode("WebAppData"),
+    { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
+  );
+  const secret = await crypto.subtle.sign("HMAC", webAppKey, encoder.encode(botToken));
+  const validationKey = await crypto.subtle.importKey(
+    "raw", secret, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
+  );
+  const signature = new Uint8Array(
+    await crypto.subtle.sign("HMAC", validationKey, encoder.encode(checkString))
+  );
+  const calculatedHash = [...signature].map((b) => b.toString(16).padStart(2, "0")).join("");
+  if (!safeEqual(calculatedHash, receivedHash.toLowerCase())) {
+    throw new Error("Invalid Telegram signature");
+  }
+
+  const userRaw = params.get("user");
+  if (!userRaw) throw new Error("Missing Telegram user");
+  const user = JSON.parse(userRaw);
+  if (!Number.isSafeInteger(user.id) || user.id <= 0) throw new Error("Invalid Telegram user ID");
+  return user.id as number;
+}
+
+serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
+
+  try {
+    const supabaseUrl = Deno.env.get("SUPABASE_URL");
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    const botToken = Deno.env.get("TELEGRAM_BOT_TOKEN");
+    if (!supabaseUrl || !serviceKey || !botToken) {
+      return json({ error: "Server secrets are not configured" }, 500);
+    }
+
+    const body = await req.json();
+    const telegramId = await verifyTelegramInitData(body.initData, botToken);
+    const restUrl = `${supabaseUrl}/rest/v1/player_saves`;
+    const headers = {
+      apikey: serviceKey,
+      Authorization: `Bearer ${serviceKey}`,
+      "Content-Type": "application/json",
+    };
+
+    if (body.action === "load") {
+      const query = new URLSearchParams({
+        select: "save_data",
+        telegram_id: `eq.${telegramId}`,
+        limit: "1",
+      });
+      const response = await fetch(`${restUrl}?${query}`, { headers });
+      if (!response.ok) return json({ error: "Database read failed" }, 502);
+      const rows = await response.json();
+      return json({ save: rows[0]?.save_data ?? null });
+    }
+
+    if (body.action === "save") {
+      const saveData = body.saveData;
+      if (!saveData || typeof saveData !== "object" || Array.isArray(saveData)) {
+        return json({ error: "Invalid save data" }, 400);
+      }
+      if (JSON.stringify(saveData).length > 30000) return json({ error: "Save is too large" }, 413);
+
+      const response = await fetch(`${restUrl}?on_conflict=telegram_id`, {
+        method: "POST",
+        headers: { ...headers, Prefer: "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify([{
+          telegram_id: telegramId,
+          save_data: saveData,
+          updated_at: new Date().toISOString(),
+        }]),
+      });
+      if (!response.ok) return json({ error: "Database write failed" }, 502);
+      return json({ ok: true });
+    }
+
+    return json({ error: "Unknown action" }, 400);
+  } catch (error) {
+    return json({ error: error instanceof Error ? error.message : "Request failed" }, 401);
+  }
+});
