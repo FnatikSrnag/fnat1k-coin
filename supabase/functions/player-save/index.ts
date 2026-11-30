@@ -94,6 +94,53 @@ serve(async (req) => {
       return json({ save: rows[0]?.save_data ?? null });
     }
 
+    if (body.action === "leaderboard") {
+      const allRows: Array<{ telegram_id: number; save_data: Record<string, unknown> | null }> = [];
+      const pageSize = 1000;
+      // Read every saved player in pages so the board is not limited to the first page.
+      for (let offset = 0; offset < 10000; offset += pageSize) {
+        const query = new URLSearchParams({
+          select: "telegram_id,save_data",
+          order: "telegram_id.asc",
+          limit: String(pageSize),
+          offset: String(offset),
+        });
+        const response = await fetch(`${restUrl}?${query}`, { headers });
+        if (!response.ok) return json({ error: "Leaderboard read failed" }, 502);
+        const page = await response.json();
+        if (!Array.isArray(page)) return json({ error: "Invalid leaderboard response" }, 502);
+        allRows.push(...page);
+        if (page.length < pageSize) break;
+      }
+
+      const players = allRows.map((row) => {
+        const data = row.save_data && typeof row.save_data === "object" ? row.save_data : {};
+        const coins = Math.max(0, Number(data.coins) || 0);
+        const taksas = Math.max(0, Number(data.taksas) || 0);
+        const taps = Math.max(0, Number(data.taps) || 0);
+        return {
+          telegramId: Number(row.telegram_id),
+          coins,
+          taksas,
+          taps,
+          level: Math.min(1000, 1 + Math.floor(taps / 100)),
+        };
+      }).sort((a, b) => b.coins - a.coins || b.taps - a.taps || b.taksas - a.taksas);
+
+      const myIndex = players.findIndex((player) => player.telegramId === telegramId);
+      return json({
+        totalPlayers: players.length,
+        myRank: myIndex >= 0 ? myIndex + 1 : null,
+        players: players.slice(0, 50).map((player, index) => ({
+          name: `Игрок ${String(index + 1).padStart(2, "0")}`,
+          coins: Math.floor(player.coins),
+          taksas: Math.floor(player.taksas),
+          taps: Math.floor(player.taps),
+          level: player.level,
+        })),
+      });
+    }
+
     if (body.action === "save") {
       const saveData = body.saveData;
       if (!saveData || typeof saveData !== "object" || Array.isArray(saveData)) {
