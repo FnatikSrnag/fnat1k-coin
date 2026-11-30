@@ -58,7 +58,7 @@ async function verifyTelegramInitData(initData: string, botToken: string) {
   if (!userRaw) throw new Error("Missing Telegram user");
   const user = JSON.parse(userRaw);
   if (!Number.isSafeInteger(user.id) || user.id <= 0) throw new Error("Invalid Telegram user ID");
-  return user.id as number;
+  return { id: user.id as number, first_name: String(user.first_name || "").slice(0, 64), last_name: String(user.last_name || "").slice(0, 64), username: String(user.username || "").slice(0, 64), photo_url: typeof user.photo_url === "string" && user.photo_url.startsWith("https://") ? user.photo_url.slice(0, 2048) : "" };
 }
 
 serve(async (req) => {
@@ -74,7 +74,8 @@ serve(async (req) => {
     }
 
     const body = await req.json();
-    const telegramId = await verifyTelegramInitData(body.initData, botToken);
+    const telegramUser = await verifyTelegramInitData(body.initData, botToken);
+    const telegramId = telegramUser.id;
     const restUrl = `${supabaseUrl}/rest/v1/player_saves`;
     const headers = {
       apikey: serviceKey,
@@ -125,19 +126,29 @@ serve(async (req) => {
           taps,
           level: Math.min(1000, 1 + Math.floor(taps / 100)),
         };
-      }).sort((a, b) => b.coins - a.coins || b.taps - a.taps || b.taksas - a.taksas);
+      }).sort((a, b) => b.taps - a.taps || b.coins - a.coins || b.taksas - a.taksas);
 
       const myIndex = players.findIndex((player) => player.telegramId === telegramId);
       return json({
         totalPlayers: players.length,
         myRank: myIndex >= 0 ? myIndex + 1 : null,
-        players: players.slice(0, 50).map((player, index) => ({
-          name: `Игрок ${String(index + 1).padStart(2, "0")}`,
-          coins: Math.floor(player.coins),
-          taksas: Math.floor(player.taksas),
-          taps: Math.floor(player.taps),
-          level: player.level,
-        })),
+        players: players.slice(0, 50).map((player) => {
+          const row = allRows.find((item) => Number(item.telegram_id) === player.telegramId);
+          const profile = row?.save_data && typeof row.save_data === "object" && row.save_data._profile && typeof row.save_data._profile === "object"
+            ? row.save_data._profile as Record<string, unknown> : {};
+          const safePhoto = typeof profile.photoUrl === "string" && profile.photoUrl.startsWith("https://") ? profile.photoUrl : "";
+          const safeName = typeof profile.name === "string" && profile.name.trim() ? profile.name.slice(0, 130) : "Игрок FNAT1K";
+          return {
+            name: safeName,
+            username: typeof profile.username === "string" ? profile.username.slice(0, 64) : "",
+            photoUrl: safePhoto,
+            coins: Math.floor(player.coins),
+            taksas: Math.floor(player.taksas),
+            taps: Math.floor(player.taps),
+            level: player.level,
+            isMe: player.telegramId === telegramId,
+          };
+        }),
       });
     }
 
@@ -147,6 +158,14 @@ serve(async (req) => {
         return json({ error: "Invalid save data" }, 400);
       }
       if (JSON.stringify(saveData).length > 30000) return json({ error: "Save is too large" }, 413);
+      // Identity is taken only from cryptographically verified Telegram initData, never from the browser save payload.
+      const profileName = [telegramUser.first_name, telegramUser.last_name].filter(Boolean).join(" ").trim()
+        || (telegramUser.username ? `@${telegramUser.username}` : "Игрок FNAT1K");
+      saveData._profile = {
+        name: profileName.slice(0, 130),
+        username: telegramUser.username,
+        photoUrl: telegramUser.photo_url,
+      };
 
       const response = await fetch(`${restUrl}?on_conflict=telegram_id`, {
         method: "POST",
