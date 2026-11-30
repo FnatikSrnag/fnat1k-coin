@@ -92,14 +92,29 @@ serve(async (req) => {
       const response = await fetch(`${restUrl}?${query}`, { headers });
       if (!response.ok) return json({ error: "Database read failed" }, 502);
       const rows = await response.json();
-      return json({ save: rows[0]?.save_data ?? null });
+      const existing = rows[0]?.save_data && typeof rows[0].save_data === "object" ? rows[0].save_data : null;
+      if (existing) {
+        const profileName = [telegramUser.first_name, telegramUser.last_name].filter(Boolean).join(" ").trim()
+          || (telegramUser.username ? `@${telegramUser.username}` : "Игрок FNAT1K");
+        existing._profile = {
+          name: profileName.slice(0, 130),
+          username: telegramUser.username,
+          photoUrl: telegramUser.photo_url,
+        };
+        await fetch(`${restUrl}?on_conflict=telegram_id`, {
+          method: "POST",
+          headers: { ...headers, Prefer: "resolution=merge-duplicates,return=minimal" },
+          body: JSON.stringify([{ telegram_id: telegramId, save_data: existing, updated_at: new Date().toISOString() }]),
+        });
+      }
+      return json({ save: existing });
     }
 
     if (body.action === "leaderboard") {
       const allRows: Array<{ telegram_id: number; save_data: Record<string, unknown> | null }> = [];
       const pageSize = 1000;
       // Read every saved player in pages so the board is not limited to the first page.
-      for (let offset = 0; offset < 10000; offset += pageSize) {
+      for (let offset = 0; offset < 1000000; offset += pageSize) {
         const query = new URLSearchParams({
           select: "telegram_id,save_data",
           order: "telegram_id.asc",
@@ -129,25 +144,27 @@ serve(async (req) => {
       }).sort((a, b) => b.taps - a.taps || b.coins - a.coins || b.taksas - a.taksas);
 
       const myIndex = players.findIndex((player) => player.telegramId === telegramId);
+      const profileFor = (player: typeof players[number]) => {
+        const row = allRows.find((item) => Number(item.telegram_id) === player.telegramId);
+        const profile = row?.save_data && typeof row.save_data === "object" && row.save_data._profile && typeof row.save_data._profile === "object"
+          ? row.save_data._profile as Record<string, unknown> : {};
+        const safePhoto = typeof profile.photoUrl === "string" && profile.photoUrl.startsWith("https://") ? profile.photoUrl : "";
+        const safeName = typeof profile.name === "string" && profile.name.trim() ? profile.name.slice(0, 130) : "Игрок FNAT1K";
+        const username = typeof profile.username === "string" ? profile.username.slice(0, 64) : "";
+        const telegramLink = username ? `https://t.me/${username}` : `tg://user?id=${player.telegramId}`;
+        return {
+          name: safeName, username, photoUrl: safePhoto, telegramLink,
+          coins: Math.floor(player.coins), taksas: Math.floor(player.taksas),
+          taps: Math.floor(player.taps), level: player.level,
+          isMe: player.telegramId === telegramId,
+        };
+      };
       return json({
         totalPlayers: players.length,
         myRank: myIndex >= 0 ? myIndex + 1 : null,
+        myPlayer: myIndex >= 0 ? profileFor(players[myIndex]) : null,
         players: players.slice(0, 50).map((player) => {
-          const row = allRows.find((item) => Number(item.telegram_id) === player.telegramId);
-          const profile = row?.save_data && typeof row.save_data === "object" && row.save_data._profile && typeof row.save_data._profile === "object"
-            ? row.save_data._profile as Record<string, unknown> : {};
-          const safePhoto = typeof profile.photoUrl === "string" && profile.photoUrl.startsWith("https://") ? profile.photoUrl : "";
-          const safeName = typeof profile.name === "string" && profile.name.trim() ? profile.name.slice(0, 130) : "Игрок FNAT1K";
-          return {
-            name: safeName,
-            username: typeof profile.username === "string" ? profile.username.slice(0, 64) : "",
-            photoUrl: safePhoto,
-            coins: Math.floor(player.coins),
-            taksas: Math.floor(player.taksas),
-            taps: Math.floor(player.taps),
-            level: player.level,
-            isMe: player.telegramId === telegramId,
-          };
+          return profileFor(player);
         }),
       });
     }
