@@ -125,11 +125,18 @@ nav button{color:#5d7c91}nav button.active{color:#176b9b}
 .daily-note{padding:12px;border-radius:12px;background:#d4e5ef;color:#42677f;font-size:12px;line-height:1.5;margin:10px 0}
 .daily-title-card{border-color:#d6b65d;background:linear-gradient(120deg,#e9e1c5,#d6e5ed)}
 @media(max-width:360px){.daily-grid{gap:6px}.daily-day{padding:10px 4px}}
+
+/* FNAT1K ADS — sponsored partner card */
+.sponsor-card{display:none;position:relative;z-index:2;margin:12px 0 14px;padding:14px;border:1px solid #86b9d5;border-radius:16px;background:linear-gradient(125deg,#f7fcff,#d9effa 58%,#c4e3f2);color:#244b64;box-shadow:0 6px 18px #3d789a20}
+.sponsor-card.visible{display:block}.sponsor-label{font-size:10px;font-weight:900;letter-spacing:1.5px;color:#527c94}.sponsor-title{font-size:16px;font-weight:1000;color:#155d86;margin:6px 0}.sponsor-description{font-size:12px;line-height:1.5;color:#42677f}.sponsor-cta{display:inline-block;margin-top:11px;padding:9px 13px;border-radius:10px;background:linear-gradient(135deg,#fff1b8,#f5c64d);color:#533700;font-size:12px;font-weight:900;text-decoration:none}.sponsor-disclaimer{font-size:9px;color:#68869a;margin-top:8px}
+.sponsor-admin-fields{width:100%;display:grid;gap:8px;margin-top:10px}.sponsor-admin-fields input,.sponsor-admin-fields textarea{width:100%;padding:11px;border:1px solid #a8d7eb;border-radius:10px;background:#f5fbff;color:#173b56;font:inherit;user-select:text}.sponsor-admin-fields textarea{min-height:74px;resize:vertical}
+
 </style></head>
 <body><main class="app">
 <div class="brand">FNAT1K COIN</div>
 <div class="top-balance-row"><div class="legend-badge" id="legendBadge">🏆 ЛЕГЕНДА СОБАЧЕК</div><div class="balance"><small>ТВОЙ БАЛАНС</small><div class="coins"><span class="coin">◈</span> <span id="balance">0</span></div><div class="dog-balance"><span>🐶</span> <span id="dogCurrency">0</span> <small>ТАКСЫ</small></div></div></div>
 <div class="stats"><div class="stat"><b id="perTap">+1</b><small>ЗА ТАП</small></div><div class="stat"><b id="passive">0/ч</b><small>АВТОДОХОД</small></div><div class="stat"><b id="level">1</b><small>УРОВЕНЬ</small></div></div><button class="daily-entry" id="dailyEntry"><span><b>🎁 Новогодние подарки</b><small id="dailyEntryText">Забирай подарок каждый день до 31 декабря</small><span class="daily-progress"><i id="dailyEntryProgress" style="width:0%"></i></span></span><span class="gift-icon">🎄</span></button>
+<div class="sponsor-card" id="sponsorCard"><div class="sponsor-label">📢 РЕКЛАМА · ПАРТНЁР FNAT1K COIN</div><div class="sponsor-title" id="sponsorTitle"></div><div class="sponsor-description" id="sponsorDescription"></div><a class="sponsor-cta" id="sponsorLink" href="#" target="_blank" rel="noopener noreferrer"></a><div class="sponsor-disclaimer">Рекламное размещение · Переход на внешний сайт</div></div>
 <div class="dog-zone" id="dogZone"><div class="level-widget"><div class="level-meta"><span>УРОВЕНЬ ТАКСЫ</span><span class="level-number" id="dogLevel">1</span></div><div class="level-track"><div class="level-fill" id="levelFill"></div></div><div class="level-meta" style="margin-top:5px;margin-bottom:0"><span id="levelTaps">0 / 100 тапов</span><span id="nextLevel">до следующего уровня</span></div></div><button class="dog" id="tap" aria-label="Нажми на таксу">
 <svg viewBox="0 0 320 300" role="img" aria-label="Иллюстрированная коричневая такса">
 <defs>
@@ -192,6 +199,7 @@ nav button{color:#5d7c91}nav button.active{color:#176b9b}
 <div class="upgrade admin-box"><div class="up-info"><b>🐶 1 000 000 такс</b><small>Мгновенно добавить 1 миллион такс себе.</small><button class="buy admin-quick-grant" id="adminGrantTaksas">Забрать 1 000 000 такс</button></div></div>
 <div class="upgrade admin-box"><div class="up-info"><b>📊 Статистика игры</b><small>Общее состояние FNAT1K COIN.</small><button class="buy" id="adminStatsButton">Обновить статистику</button><div id="adminStatsResult" class="admin-result">Нажми «Обновить статистику».</div></div></div>
 <div class="upgrade admin-box"><div class="up-info"><b>📜 История действий администраторов</b><small>Общий журнал для всех трёх администраторов: кто пополнил баланс и когда.</small><button class="buy" id="adminHistoryButton">Обновить историю</button><div id="adminHistoryList" class="admin-history"><div class="note">Загрузи историю действий.</div></div></div></div>
+<div class="upgrade admin-box"><div class="up-info"><b>📢 FNAT1K ADS — рекламная карточка</b><small>Публикуй согласованную рекламу партнёра на главной странице игры.</small><div class="sponsor-admin-fields"><input id="adSponsor" maxlength="80" placeholder="Название рекламодателя"><input id="adTitle" maxlength="100" placeholder="Заголовок рекламы"><textarea id="adDescription" maxlength="240" placeholder="Краткое описание рекламного предложения"></textarea><input id="adButtonText" maxlength="32" placeholder="Текст кнопки, например Подробнее"><input id="adTargetUrl" maxlength="500" type="url" placeholder="Ссылка https://..."></div><label style="display:flex;align-items:center;gap:8px;margin:12px 0;font-size:12px"><input id="adActive" type="checkbox"> Показывать рекламу игрокам</label><button class="buy" id="adSaveButton">Сохранить рекламную карточку</button><div class="admin-result" id="adStatus">Рекламная карточка пока не загружена.</div></div></div>
 <div class="note" id="adminStatus">Пополнение доступно только трём назначенным администраторам.</div>
 <div class="upgrade"><button class="buy" id="backToProfile">← Назад в профиль</button></div>
 </section>
@@ -227,6 +235,27 @@ const skins=[
 skins.push({id:'newyear2027',name:'Такса 2027 — Секретный подарок',icon:'🎆',type:'special',filter:'saturate(1.2) brightness(1.08)',multiplier:2,accessory:'<path d="M75 76 L86 43 L110 61 L132 40 L151 76Z" fill="#f3d16f" stroke="#9b6b22" stroke-width="4"/><path d="M88 72 L112 87 L137 72" fill="none" stroke="#e8f6ff" stroke-width="5"/><circle cx="112" cy="61" r="7" fill="#fff2bd" stroke="#c18a2e" stroke-width="3"/>'});
 const SUPABASE_URL='https://xyslyygvtcakjwjjzszl.supabase.co';const SUPABASE_PUBLISHABLE_KEY='sb_publishable_iK7sMkVAgYzLAxBNHR1apQ_6_-8eHVu';const CLOUD_FUNCTION=SUPABASE_URL+'/functions/v1/player-save';const ADMIN_FUNCTION=SUPABASE_URL+'/functions/v1/admin-tools';let isAdmin=false;const REGISTER_FUNCTION=SUPABASE_URL+'/functions/v1/register-player';const LEADERBOARD_FUNCTION=SUPABASE_URL+'/functions/v1/players';let cloudReady=false,cloudTimer=null;
 async function callSupabaseFunction(url,payload={}){return fetch(url,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({...payload,initData:tg?.initData||''})})}
+
+async function loadSponsoredAd(){
+  try{
+    const r=await adminCall({action:'ad_get'}),d=await r.json();
+    if(!r.ok||!d.ok)throw new Error(d.error||'Не удалось загрузить рекламу');
+    const a=d.campaign;
+    if(!a||!a.active||!a.target_url||!/^https:\/\//i.test(a.target_url)){$('sponsorCard').classList.remove('visible');return}
+    $('sponsorTitle').textContent=a.title||'';
+    $('sponsorDescription').textContent=(a.sponsor?'Партнёр: '+a.sponsor+' · ':'')+(a.description||'');
+    $('sponsorLink').textContent=a.button_text||'Подробнее';$('sponsorLink').href=a.target_url;
+    $('sponsorCard').classList.add('visible');
+    if(isAdmin){$('adSponsor').value=a.sponsor||'';$('adTitle').value=a.title||'';$('adDescription').value=a.description||'';$('adButtonText').value=a.button_text||'Подробнее';$('adTargetUrl').value=a.target_url||'';$('adActive').checked=!!a.active;$('adStatus').textContent='Реклама загружена.'}
+  }catch(e){console.warn('FNAT1K sponsored ad unavailable:',e)}
+}
+async function saveSponsoredAd(){
+  if(!isAdmin)return;const btn=$('adSaveButton');btn.disabled=true;$('adStatus').textContent='Сохраняем...';
+  try{const r=await adminCall({action:'ad_save',sponsor:$('adSponsor').value,title:$('adTitle').value,description:$('adDescription').value,buttonText:$('adButtonText').value,targetUrl:$('adTargetUrl').value,active:$('adActive').checked});const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||'Ошибка сохранения');$('adStatus').textContent=$('adActive').checked?'Рекламная карточка опубликована.':'Реклама выключена.';await loadSponsoredAd()}
+  catch(e){$('adStatus').textContent='Ошибка: '+e.message}finally{btn.disabled=false}
+}
+$('adSaveButton')?.addEventListener('click',saveSponsoredAd);
+
 async function cloudCall(payload){return callSupabaseFunction(CLOUD_FUNCTION,payload)}
 async function registerPlayer(){return callSupabaseFunction(REGISTER_FUNCTION,{})}
 async function leaderboardCall(){return callSupabaseFunction(LEADERBOARD_FUNCTION,{})}async function adminCall(payload){return callSupabaseFunction(ADMIN_FUNCTION,payload)}async function checkAdmin(){if(!tg?.initData)return;try{const r=await adminCall({action:'check'});if(!r.ok)throw new Error('Admin check HTTP '+r.status);const data=await r.json();isAdmin=data.isAdmin===true;$('adminEntry').style.display=isAdmin?'flex':'none';if(isAdmin){registerAdminSkin()} }catch(e){isAdmin=false;$('adminEntry').style.display='none';console.warn('FNAT1K admin check failed:',e)}}function registerAdminSkin(){if(!skins.some(x=>x.id==='zxc_ghoul'))skins.push({id:'zxc_ghoul',name:'ZXC — Токийский гуль',icon:'🩸',type:'admin',filter:'contrast(1.12) saturate(.82)',multiplier:1000,accessory:'<path d="M65 87 Q80 56 113 62 Q150 56 168 88 L160 117 Q139 135 114 130 Q87 136 70 116Z" fill="#151015" stroke="#050407" stroke-width="5"/><path d="M77 91 Q92 78 106 91 L101 104 Q89 109 78 101Z M123 91 Q140 77 155 91 L151 103 Q138 110 126 103Z" fill="#a20e20" stroke="#ff3448" stroke-width="3"/><path d="M107 110 L120 110 L117 129 L109 129Z" fill="#ded2c9"/><path d="M82 153 Q111 174 148 153 L141 215 Q111 232 84 213Z" fill="#101015" stroke="#050407" stroke-width="4"/><path d="M89 164 L111 180 L139 164" fill="none" stroke="#9d1427" stroke-width="5"/><text x="112" y="205" text-anchor="middle" class="admin-ghoul-label">ZXC</text><path d="M73 80 Q51 92 62 126 M158 80 Q181 94 166 128" fill="none" stroke="#b5122a" stroke-width="5" stroke-linecap="round"/>'})}function applyAdminSkin(){if(!isAdmin)return;registerAdminSkin();if(!Array.isArray(s.ownedSkins))s.ownedSkins=[];if(!s.ownedSkins.includes('zxc_ghoul'))s.ownedSkins.push('zxc_ghoul');s.activeSkin='zxc_ghoul'}
@@ -367,5 +396,5 @@ $('buyTap')?.remove();
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));$('dogZone').style.display=b.dataset.tab==='home'?'flex':'none';document.querySelector('.stats').style.display=b.dataset.tab==='home'?'flex':'none';$('dailyEntry').style.display=b.dataset.tab==='home'?'flex':'none';if(b.dataset.tab==='leaderboard')loadLeaderboard();});
 const elapsed=Math.max(0,Date.now()-s.last);s.coins+=Math.floor(elapsed/3600000*income());
 let lastAutoSave=Date.now();setInterval(()=>{const earned=income()/14400;if(earned>0){s.coins+=earned;render()}if(Date.now()-lastAutoSave>=5000){save();lastAutoSave=Date.now()}},250);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){save();queueCloudSave()}});window.addEventListener('pagehide',()=>{save(false);if(cloudReady&&tg?.initData){const snapshot=JSON.parse(JSON.stringify(s));callSupabaseFunction(CLOUD_FUNCTION,{action:'save',saveData:snapshot}).catch(e=>console.warn('FNAT1K final save failed:',e))}});
-render();renderDailyGifts();save();checkAdmin().then(()=>syncCloud()).then(()=>{if(isAdmin){applyAdminSkin();render();save()}})})();
+render();renderDailyGifts();save();checkAdmin().then(()=>syncCloud()).then(()=>{loadSponsoredAd();if(isAdmin){applyAdminSkin();render();save()}})})();
 </script></body></html>
