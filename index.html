@@ -155,10 +155,10 @@ function renderLeaderboard(data){
   const esc=escapeLeaderboardText, name=esc(p.name||'Игрок FNAT1K');
   const adminBadge=p.isAdmin?'<span class="leader-admin">АДМИН</span>':'';
   const username=p.username?'<small class="leader-username">@'+esc(p.username)+'</small>':'';
-  const avatar=(typeof p.photoUrl==='string'&&p.photoUrl.startsWith('https://'))?'<img class="leader-avatar" src="'+esc(p.photoUrl)+'" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display=\\'none\\';this.nextElementSibling.style.display=\\'flex\\'">':'';
+  const avatar=(typeof p.photoUrl==='string'&&p.photoUrl.startsWith('https://'))?'<img class="leader-avatar" src="'+esc(p.photoUrl)+'" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">':'';
   const fallback='<div class="leader-avatar leader-avatar-fallback" style="'+(avatar?'display:none':'')+'">🐶</div>';
   const rank=Number(p.rank)||i+1, medal=rank===1?'🥇':rank===2?'🥈':rank===3?'🥉':'#'+rank;
-  const href=typeof p.telegramLink==='string'&&(/^(https:\\/\\/t\\.me\\/|tg:\\/\\/user\\?id=)/).test(p.telegramLink)?p.telegramLink:'';
+  const href=typeof p.telegramLink==='string'&&(/^(https:\/\/t\.me\/|tg:\/\/user\?id=)/).test(p.telegramLink)?p.telegramLink:'';
   const score=seasonal?Number(p.seasonTaps)||0:Number(p.taps)||0;
   const detail=seasonal?fmt(score)+' сезонных очков':fmt(p.taps)+' тапов · уровень '+p.level;
   const right=seasonal?'<b>❄️ '+fmt(score)+'</b><small>Зимний сезон</small>':'<b>◈ '+fmt(p.coins)+'</b><small>🐶 '+fmt(p.taksas)+'</small>';
