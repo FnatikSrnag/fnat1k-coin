@@ -2,10 +2,20 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#101010"><title>FNAT1K COIN</title>
+<meta name="theme-color" content="#123329"><title>FNAT1K COIN</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#101010;--panel:#1b1b1b;--gold:#f3bd54;--muted:#929292}
+/* WINTER FESTIVE THEME */
+body{background:radial-gradient(ellipse at 50% 4%,#234b39 0,#17251e 34%,#0d1511 78%)}
+body:before{content:"❄ · ❅ · ❄ · ❅ · ❄";position:fixed;z-index:0;top:0;left:0;right:0;height:100vh;pointer-events:none;color:#dff5ff;opacity:.22;font-size:22px;letter-spacing:16px;line-height:115px;overflow:hidden;text-align:center;text-shadow:0 0 12px #bdeaff;animation:winterDrift 18s linear infinite}
+@keyframes winterDrift{from{transform:translateY(-35px)}to{transform:translateY(90px)}}
+.app{position:relative;z-index:1}.brand{position:relative;color:#ffe08a;text-shadow:0 0 12px #f4bd4566;padding-top:12px}.brand:before{content:"✦ 🔴 🟡 🟢 🔴 🟡 🟢 ✦";display:block;font-size:12px;letter-spacing:2px;margin:-12px 0 8px;color:#ffe08a;text-shadow:0 0 10px #ffe08a}.brand:after{content:"❄️";position:absolute;right:8px;top:2px;font-size:17px}
+.stat,.upgrade{background:linear-gradient(145deg,#1d382b,#17221c);border-color:#315c43}.section h2{color:#f4d88e;text-shadow:0 2px 10px #d8ad4c33}nav{background:#10251cf5;border-top:1px solid #477456}nav button.active{color:#ffe08a}
+.winter-banner{position:relative;overflow:hidden;margin:12px 0 14px;padding:17px 15px;border:1px solid #8eaf91;border-radius:18px;background:radial-gradient(circle at 85% 15%,#3b7657 0,#1d4b37 38%,#142a20 100%);box-shadow:0 8px 22px #0005,inset 0 0 22px #dff5ff0b}.winter-banner:after{content:"🎄";position:absolute;right:13px;bottom:-5px;font-size:60px;opacity:.85;filter:drop-shadow(0 3px 8px #0008)}
+.winter-kicker{font-size:10px;letter-spacing:2px;color:#cce9d5;font-weight:900}.winter-title{font-size:21px;font-weight:1000;color:#ffe39a;margin:5px 0}.winter-sub{font-size:12px;color:#e3f2e7;max-width:76%;line-height:1.45}.winter-dates{display:inline-block;margin-top:10px;padding:6px 9px;border-radius:9px;background:#0e241b;color:#ffe6a5;font-size:11px;font-weight:900;border:1px solid #648a6d}
+.leader-switch{display:flex;gap:8px;margin:12px 0}.leader-switch button{flex:1;padding:11px 8px;border-radius:12px;border:1px solid #42684e;background:#14271d;color:#c7d9ca;font-weight:900;font-size:12px}.leader-switch button.active{background:linear-gradient(135deg,#ffe9a8,#f2bd54);color:#2b210d;border-color:#ffe9a8;box-shadow:0 0 14px #f3bd5444}.winter-rank .rank{color:#dff5ff}.winter-rank .leader-score b{color:#ffe39a}.winter-rank .leader-avatar{border-color:#8eb99a}.winter-foot{text-align:center;color:#b9d1c0;font-size:10px;margin:14px 0 3px}
+
+:root{color-scheme:dark;--bg:#101713;--panel:#18231e;--gold:#f3bd54;--muted:#a9b8ad;--pine:#174b36;--berry:#a72d3d;--ice:#dff5ff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 20%,#292016 0,#101010 55%);color:#fff;font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh;user-select:none}
 .app{max-width:480px;margin:auto;min-height:100vh;padding:20px 18px 100px;display:flex;flex-direction:column}
 .brand{text-align:center;font-size:13px;letter-spacing:4px;color:var(--gold);font-weight:900}.top-balance-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}.legend-badge{display:none;align-items:center;gap:6px;max-width:42%;padding:9px 10px;border:1px solid #ffe45c;border-radius:12px;background:linear-gradient(135deg,#3b2b08,#17130b);color:#ffe66b;font-size:10px;font-weight:1000;letter-spacing:.5px;box-shadow:0 0 8px #ffe45c99,0 0 18px #f4bd4566,inset 0 0 10px #ffe45c22;text-shadow:0 0 8px #ffe45c}.legend-badge.visible{display:flex}.balance{align-self:flex-end;text-align:right;margin-top:0;min-width:150px}.balance .coins{font-size:30px}.dog-balance{font-size:17px;font-weight:900;color:#f2bd54;margin-top:3px}.dog-balance small{font-size:10px;letter-spacing:1px;color:#bda77c}.balance small{color:var(--muted);letter-spacing:2px}.coins{font-size:38px;font-weight:900;margin-top:5px}.coin{color:var(--gold)}
@@ -80,7 +90,7 @@ nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,
 <section class="section" id="upgrades"><h2>🚀 Улучшения</h2><p class="upgrade-sub">Усиливай каждый тап и развивай бизнес своей таксы.</p><div id="tapUpgrade"></div><h3 class="subheading">Автоматический доход</h3><div id="businessUpgrades"></div></section>
 <section class="section" id="skins"><h2>🐕 Скины таксы</h2><p class="upgrade-sub">Открывай образы, собирай коллекцию и выбирай любимый скин.</p><div id="skinList"></div></section><section class="section" id="tasks"><h2>Задания</h2><p class="upgrade-sub">Выполняй задания и получай таксы — особую валюту для редких скинов.</p><div id="taskList"></div></section>
 
-<section class="section" id="leaderboard"><h2>🏆 Общий рейтинг</h2><p class="upgrade-sub">Все игроки, которые сохранили прогресс в FNAT1K COIN. Рейтинг по балансу монет.</p><div class="upgrade" style="justify-content:space-between"><div class="up-info"><b id="leaderboardCount">Загрузка игроков...</b><small id="myRank">Твоё место: —</small></div><button class="buy" id="refreshLeaderboard">↻ Обновить</button></div><div id="leaderboardList"><div class="note">Загружаем рейтинг...</div></div><div class="note">Рейтинг по количеству тапов. Имя и аватар берутся из Telegram.</div></section>
+<section class="section" id="leaderboard"><div class="winter-banner"><div class="winter-kicker">❄️ FNAT1K COIN · SPECIAL EVENT</div><div class="winter-title">Зимний сезон 2026–2027</div><div class="winter-sub">Новогодняя гонка такс! Нажимай, набирай сезонные очки и поднимайся в зимнем топе.</div><div class="winter-dates">🎄 2 декабря — 28 февраля</div></div><div class="leader-switch"><button class="active" data-leader-mode="season">❄️ Зимний сезон</button><button data-leader-mode="overall">🏆 Общий топ</button></div><div class="upgrade" style="justify-content:space-between"><div class="up-info"><b id="leaderboardCount">Загрузка игроков...</b><small id="myRank">Твоё место: —</small></div><button class="buy" id="refreshLeaderboard">↻ Обновить</button></div><div id="leaderboardList"><div class="note">Загружаем рейтинг...</div></div><div class="winter-foot" id="leaderboardFoot">🎁 Каждый тап в зимнем сезоне приносит сезонное очко · Финиш 28 февраля</div></section>
 
 <section class="section" id="profile"><h2>Профиль</h2><div class="upgrade" id="legendProfile"><div class="up-icon">🏆</div><div class="up-info"><b id="legendProfileTitle">Путь к легенде собачек</b><small id="legendProfileText">Дойди до 1000 уровня, чтобы получить легендарное звание!</small></div></div><div class="upgrade"><div class="up-icon">🐶</div><div class="up-info"><b id="playerName">Игрок FNAT1K</b><small>Твой игровой профиль</small></div></div><div class="upgrade"><div class="up-info"><b>Всего нажатий</b><small id="totalTaps">0</small></div></div><div class="upgrade" id="adminEntry" style="display:none"><div class="up-icon">🛠️</div><div class="up-info"><b>Панель администратора</b><small>Управление FNAT1K COIN</small></div><button class="buy" id="openAdminPanel">Открыть</button></div><div class="note">Прогресс сохраняется в облаке FNAT1K COIN.</div></section>
 <section class="section" id="adminPanel">
@@ -97,7 +107,7 @@ nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,
 </main>
 <nav><button class="active" data-tab="home"><span>🐕</span>Главная</button><button data-tab="upgrades"><span>🚀</span>Улучшения</button><button data-tab="leaderboard"><span>🏆</span>Рейтинг</button><button data-tab="tasks"><span>🎯</span>Задания</button><button data-tab="skins"><span>🐶</span>Скины</button><button data-tab="profile"><span>👤</span>Профиль</button></nav>
 <script>
-(()=>{const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();const key='fnat1k_demo_v1';const defaults={coins:0,tapPower:5,tapLvl:0,taps:0,last:Date.now(),business:{},taksas:0,claimedTasks:{},ownedSkins:['classic'],activeSkin:'classic'};let s={...defaults};try{const stored=localStorage.getItem(key)||localStorage.getItem(key+'_backup');if(stored){const parsed=JSON.parse(stored);if(parsed&&typeof parsed==='object')s={...s,...parsed}}}catch(e){try{const backup=JSON.parse(localStorage.getItem(key+'_backup')||'null');if(backup&&typeof backup==='object')s={...s,...backup}}catch(_){}}s.business=s.business||{};s.taksas=s.taksas||0;s.tapPower=Math.max(5,Number(s.tapPower)||5);s.tapLvl=Math.max(0,Number(s.tapLvl)||0);s.claimedTasks=s.claimedTasks||{};s.ownedSkins=s.ownedSkins||['classic'];s.activeSkin=s.activeSkin||'classic';const $=id=>document.getElementById(id);const fmt=n=>Math.floor(n).toLocaleString('ru-RU');
+(()=>{const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();const key='fnat1k_demo_v1';const defaults={coins:0,tapPower:5,tapLvl:0,taps:0,seasonTaps:0,last:Date.now(),business:{},taksas:0,claimedTasks:{},ownedSkins:['classic'],activeSkin:'classic'};let s={...defaults};try{const stored=localStorage.getItem(key)||localStorage.getItem(key+'_backup');if(stored){const parsed=JSON.parse(stored);if(parsed&&typeof parsed==='object')s={...s,...parsed}}}catch(e){try{const backup=JSON.parse(localStorage.getItem(key+'_backup')||'null');if(backup&&typeof backup==='object')s={...s,...backup}}catch(_){}}s.business=s.business||{};s.taksas=s.taksas||0;s.seasonTaps=Math.max(0,Number(s.seasonTaps)||0);s.tapPower=Math.max(5,Number(s.tapPower)||5);s.tapLvl=Math.max(0,Number(s.tapLvl)||0);s.claimedTasks=s.claimedTasks||{};s.ownedSkins=s.ownedSkins||['classic'];s.activeSkin=s.activeSkin||'classic';const $=id=>document.getElementById(id);const fmt=n=>Math.floor(n).toLocaleString('ru-RU');
 const businesses=[{name:'Автодоход',icon:'💰',desc:'Такса зарабатывает монеты автоматически каждый час.'}];
 function tapMultiplier(){const skin=skins.find(x=>x.id===s.activeSkin);return skin?.multiplier||1}function tapReward(){return Math.max(1,Math.floor(s.tapPower*tapMultiplier()))}const autoIncomeRewards=[10,80,192,357,457];const autoIncomeCosts=[100,500,1200,2200,3600];function rewardFor(i,level){return level<autoIncomeRewards.length?autoIncomeRewards[level]:Math.floor(457*Math.pow(1.35,level-4))}function businessCost(level){return level<autoIncomeCosts.length?autoIncomeCosts[level]:Math.floor(3600*Math.pow(1.6,level-4))}function income(){const level=s.business[0]||0;let total=0;for(let n=0;n<level;n++)total+=rewardFor(0,n);return total+(s.autoLvl||0)*10}function dogLevel(){return Math.min(1000,1+Math.floor(s.taps/100))}
 
@@ -130,33 +140,41 @@ async function leaderboardCall(){return callSupabaseFunction(LEADERBOARD_FUNCTIO
 let cloudSaveInFlight=false,cloudSavePending=false,lastCloudSaveAt=0;function queueCloudSave(){if(!cloudReady||!tg?.initData)return;cloudSavePending=true;if(cloudTimer||cloudSaveInFlight)return;const wait=Math.max(0,5000-(Date.now()-lastCloudSaveAt));cloudTimer=setTimeout(async()=>{cloudTimer=null;if(cloudSaveInFlight)return;cloudSaveInFlight=true;const snapshot=JSON.parse(JSON.stringify(s));try{const r=await cloudCall({action:'save',saveData:snapshot});if(!r.ok)throw new Error('Cloud save HTTP '+r.status);lastCloudSaveAt=Date.now();cloudSavePending=false}catch(e){console.warn('FNAT1K cloud save failed:',e);cloudSavePending=true}finally{cloudSaveInFlight=false;if(cloudSavePending)queueCloudSave()}},wait)}
 let leaderboardLoaded=false;
 function escapeLeaderboardText(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+let leaderboardMode='season';
 function renderLeaderboard(data){
- const list=$('leaderboardList');
- $('leaderboardCount').textContent='Всего игроков: '+fmt(data.totalPlayers||0);
- $('myRank').textContent=data.myRank?'Твоё место: #'+data.myRank:'Твоего места пока нет';
- if(!Array.isArray(data.players)||!data.players.length){list.innerHTML='<div class="note">Пока нет игроков в рейтинге. Сделай первый тап!</div>';return}
+ const list=$('leaderboardList'), seasonal=leaderboardMode==='season';
+ const players=seasonal?(data.seasonPlayers||[]):(data.players||[]);
+ const total=seasonal?(data.seasonTotalPlayers||0):(data.totalPlayers||0);
+ const myRank=seasonal?data.seasonMyRank:data.myRank, me=seasonal?data.mySeasonPlayer:data.myPlayer;
+ $('leaderboardCount').textContent=(seasonal?'Участников сезона: ':'Всего игроков: ')+fmt(total);
+ $('myRank').textContent=myRank?'Твоё место: #'+myRank:(seasonal?'Ты ещё не набрал сезонных очков':'Твоего места пока нет');
+ document.querySelectorAll('[data-leader-mode]').forEach(x=>x.classList.toggle('active',x.dataset.leaderMode===leaderboardMode));
+ $('leaderboardFoot').textContent=seasonal?'🎁 Каждый тап с 2 декабря по 28 февраля приносит сезонное очко · Финиш 28 февраля':'🏆 Общий рейтинг по количеству тапов за всё время';
+ if(!players.length){list.innerHTML='<div class="note">'+(seasonal?'Сезон только начинается! Сделай первый тап и попади в зимний топ ❄️':'Пока нет игроков в рейтинге. Сделай первый тап!')+'</div>';return}
  const renderPlayer=(p,i)=>{
-  const esc=escapeLeaderboardText;
-  const name=esc(p.name||'Игрок FNAT1K');
+  const esc=escapeLeaderboardText, name=esc(p.name||'Игрок FNAT1K');
   const adminBadge=p.isAdmin?'<span class="leader-admin">АДМИН</span>':'';
   const username=p.username?'<small class="leader-username">@'+esc(p.username)+'</small>':'';
-  const avatar=(typeof p.photoUrl==='string'&&p.photoUrl.startsWith('https://'))?'<img class="leader-avatar" src="'+esc(p.photoUrl)+'" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">':'';
+  const avatar=(typeof p.photoUrl==='string'&&p.photoUrl.startsWith('https://'))?'<img class="leader-avatar" src="'+esc(p.photoUrl)+'" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display=\\'none\\';this.nextElementSibling.style.display=\\'flex\\'">':'';
   const fallback='<div class="leader-avatar leader-avatar-fallback" style="'+(avatar?'display:none':'')+'">🐶</div>';
-  const rank=Number(p.rank)||i+1;
-  const medal=rank===1?'🥇':rank===2?'🥈':rank===3?'🥉':'#'+rank;
-  const href=typeof p.telegramLink==='string'&&(/^(https:\/\/t\.me\/|tg:\/\/user\?id=)/).test(p.telegramLink)?p.telegramLink:'';
-  const content='<div class="upgrade leaderboard-row '+(p.isMe?'leader-me':'')+'"><div class="rank">'+medal+'</div><div class="leader-avatar-wrap">'+avatar+fallback+'</div><div class="up-info"><b>'+name+(p.isMe?' <span class="leader-you">ВЫ</span>':'')+adminBadge+'</b>'+username+'<small>'+fmt(p.taps)+' тапов · уровень '+p.level+'</small></div><div class="leader-score"><b>◈ '+fmt(p.coins)+'</b><small>🐶 '+fmt(p.taksas)+'</small></div></div>';
+  const rank=Number(p.rank)||i+1, medal=rank===1?'🥇':rank===2?'🥈':rank===3?'🥉':'#'+rank;
+  const href=typeof p.telegramLink==='string'&&(/^(https:\\/\\/t\\.me\\/|tg:\\/\\/user\\?id=)/).test(p.telegramLink)?p.telegramLink:'';
+  const score=seasonal?Number(p.seasonTaps)||0:Number(p.taps)||0;
+  const detail=seasonal?fmt(score)+' сезонных очков':fmt(p.taps)+' тапов · уровень '+p.level;
+  const right=seasonal?'<b>❄️ '+fmt(score)+'</b><small>Зимний сезон</small>':'<b>◈ '+fmt(p.coins)+'</b><small>🐶 '+fmt(p.taksas)+'</small>';
+  const content='<div class="upgrade leaderboard-row '+(seasonal?'winter-rank ':'')+(p.isMe?'leader-me':'')+'"><div class="rank">'+medal+'</div><div class="leader-avatar-wrap">'+avatar+fallback+'</div><div class="up-info"><b>'+name+(p.isMe?' <span class="leader-you">ВЫ</span>':'')+adminBadge+'</b>'+username+'<small>'+detail+'</small></div><div class="leader-score">'+right+'</div></div>';
   return href?'<a class="leader-link" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+content+'</a>':content;
  };
- let rows=data.players.map((p,i)=>renderPlayer(p,i)).join('');
- if(data.myPlayer&&!data.players.some(p=>p.isMe)){rows+='<div class="leader-self-label">ТВОЁ МЕСТО В РЕЙТИНГЕ</div>'+renderPlayer(data.myPlayer,(data.myRank||0)-1)}
+ let rows=players.map((p,i)=>renderPlayer(p,i)).join('');
+ if(me&&!players.some(p=>p.isMe)){rows+='<div class="leader-self-label">ТВОЁ МЕСТО В РЕЙТИНГЕ</div>'+renderPlayer(me,(myRank||0)-1)}
  list.innerHTML=rows;
 }
+document.querySelectorAll('[data-leader-mode]').forEach(b=>b.addEventListener('click',()=>{leaderboardMode=b.dataset.leaderMode;if(window.__leaderboardData)renderLeaderboard(window.__leaderboardData)}));
 async function loadLeaderboard(force=false){
  if(!tg?.initData){$('leaderboardCount').textContent='Открой игру через Telegram';$('leaderboardList').innerHTML='<div class="note">Для общего рейтинга нужно открыть Mini App из Telegram.</div>';return}
  if(leaderboardLoaded&&!force)return;
  $('leaderboardCount').textContent='Загружаем игроков...';
- try{const r=await leaderboardCall();if(!r.ok)throw new Error('Leaderboard HTTP '+r.status);const data=await r.json();renderLeaderboard(data);leaderboardLoaded=true}
+ try{const r=await leaderboardCall();if(!r.ok)throw new Error('Leaderboard HTTP '+r.status);const data=await r.json();window.__leaderboardData=data;renderLeaderboard(data);leaderboardLoaded=true}
  catch(e){console.warn('FNAT1K leaderboard failed:',e);$('leaderboardCount').textContent='Не удалось загрузить рейтинг';$('leaderboardList').innerHTML='<div class="note">Проверь подключение и попробуй обновить.</div>'}
 }
 $('refreshLeaderboard')?.addEventListener('click',()=>loadLeaderboard(true));
@@ -200,7 +218,7 @@ const tapCost=Math.floor(100*Math.pow(1.7,s.tapLvl));$('tapUpgrade').innerHTML='
 
 function floatCoin(){const el=document.createElement('b');el.className='float';el.textContent='+'+fmt(tapReward());el.style.left=(35+Math.random()*35)+'%';el.style.top='35%';$('dogZone').append(el);setTimeout(()=>el.remove(),800)}
 
-$('tap').addEventListener('click',()=>{s.coins+=tapReward();s.taps++;tg?.HapticFeedback?.impactOccurred('light');floatCoin();render();save()});
+$('tap').addEventListener('click',()=>{s.coins+=tapReward();s.taps++;if(Date.now()>=Date.UTC(2026,11,2)&&Date.now()<Date.UTC(2027,2,1))s.seasonTaps=(Number(s.seasonTaps)||0)+1;tg?.HapticFeedback?.impactOccurred('light');floatCoin();render();save()});
 function buy(cost,fn){if(s.coins<cost){tg?.showAlert?.('Пока недостаточно монет!');return}s.coins-=cost;fn();render();save()}
 $('tapUpgrade').addEventListener('click',e=>{if(e.target.closest('#buyTapUpgrade')){const cost=Math.floor(100*Math.pow(1.7,s.tapLvl));buy(cost,()=>{s.tapLvl++;s.tapPower+=5});}});$('businessUpgrades').addEventListener('click',e=>{const btn=e.target.closest('[data-buy]');if(!btn)return;const level=s.business[0]||0;const cost=businessCost(level);buy(cost,()=>{s.business[0]=level+1})});
 
