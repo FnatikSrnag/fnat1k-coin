@@ -109,7 +109,7 @@ const skins=[
 {id:'legend',name:'Легенда FNAT1K',icon:'🏆',type:'taksas',cost:250,filter:'sepia(.8) saturate(2) hue-rotate(350deg)',accessory:'<path d="M84 55 L140 55 L133 86 L91 86Z" fill="#f4c542" stroke="#a66c12" stroke-width="4"/><path d="M95 55 Q80 20 69 43 Q66 66 91 70 M129 55 Q144 20 155 43 Q158 66 133 70" fill="none" stroke="#f4c542" stroke-width="7"/>'}
 ];
 const SUPABASE_URL='https://xyslyygvtcakjwjjzszl.supabase.co';const SUPABASE_PUBLISHABLE_KEY='sb_publishable_iK7sMkVAgYzLAxBNHR1apQ_6_-8eHVu';const CLOUD_FUNCTION=SUPABASE_URL+'/functions/v1/player-save';const REGISTER_FUNCTION=SUPABASE_URL+'/functions/v1/register-player';const LEADERBOARD_FUNCTION=SUPABASE_URL+'/functions/v1/players';let cloudReady=false,cloudTimer=null;
-async function callSupabaseFunction(url,payload={}){return fetch(url,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({...payload,initData:tg?.initData||''})})}
+async function callSupabaseFunction(url,payload={}){return fetch(url,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({...payload,initData:tg?.initData||''})})}
 async function cloudCall(payload){return callSupabaseFunction(CLOUD_FUNCTION,payload)}
 async function registerPlayer(){return callSupabaseFunction(REGISTER_FUNCTION,{})}
 async function leaderboardCall(){return callSupabaseFunction(LEADERBOARD_FUNCTION,{})}
@@ -167,6 +167,6 @@ $('taskList').addEventListener('click',e=>{const btn=e.target.closest('[data-tas
 $('buyTap')?.remove();
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));$('dogZone').style.display=b.dataset.tab==='home'?'flex':'none';document.querySelector('.stats').style.display=b.dataset.tab==='home'?'flex':'none';if(b.dataset.tab==='leaderboard')loadLeaderboard();});
 const elapsed=Math.max(0,Date.now()-s.last);s.coins+=Math.floor(elapsed/3600000*income());
-setInterval(()=>{const earned=income()/3600;if(earned>0){s.coins+=earned;render();save()}},1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){save();queueCloudSave()}});window.addEventListener('pagehide',()=>{save();queueCloudSave()});
+setInterval(()=>{const earned=income()/3600;if(earned>0){s.coins+=earned;render();save()}},1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){save();queueCloudSave()}});window.addEventListener('pagehide',()=>{save(false);if(cloudReady&&tg?.initData){const snapshot=JSON.parse(JSON.stringify(s));callSupabaseFunction(CLOUD_FUNCTION,{action:'save',saveData:snapshot}).catch(e=>console.warn('FNAT1K final save failed:',e))}});
 render();save();syncCloud()})();
 </script></body></html>
