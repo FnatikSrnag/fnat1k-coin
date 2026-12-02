@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#123329"><title>FNAT1K COIN</title>
+<meta name="theme-color" content="#dff4ff"><title>FNAT1K COIN</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 /* WINTER FESTIVE THEME */
@@ -33,7 +33,65 @@ nav{position:fixed;z-index:1000;isolation:isolate;pointer-events:auto;bottom:0;l
 
 .player-announcement{margin-top:12px;padding:12px 14px;border:1px solid #d5a53f;border-radius:12px;background:linear-gradient(135deg,#3b2b08,#21190b);color:#ffe7a0;font-size:13px;line-height:1.45;white-space:pre-wrap}
 .admin-box{display:block;border-color:#795c25}.admin-box .up-info{width:100%}.admin-input{display:block;width:100%;margin:12px 0;padding:12px;border:1px solid #65502b;border-radius:10px;background:#111;color:#fff;font:inherit;user-select:text}.admin-input::placeholder{color:#8f856f}.admin-result{margin-top:12px;color:#e8c477;font-size:12px;line-height:1.7}.admin-player{display:block;background:#151515;border:1px solid #4e4129;border-radius:10px;padding:12px;margin-top:10px}.admin-player small{display:block;color:#aaa;margin:4px 0 8px}.admin-player-controls{display:flex;gap:6px;flex-wrap:wrap}.admin-player-controls select,.admin-player-controls input{min-width:0;flex:1;padding:9px;border-radius:8px;border:1px solid #5b4928;background:#101010;color:white}.admin-player-controls button{flex:0 0 auto}.admin-history{margin-top:12px}.admin-log{padding:11px 0;border-bottom:1px solid #393126;font-size:12px;line-height:1.5;overflow-wrap:anywhere}.admin-log b{color:#ffe09a}.admin-log small{display:block;color:#999;margin-top:3px}.admin-action-pill{display:inline-block;padding:2px 6px;border-radius:6px;background:#493813;color:#ffe09a;font-size:10px;margin-left:4px}
-.admin-quick-grant{width:100%;margin-top:12px;min-height:48px;font-weight:800;font-size:14px}.admin-quick-grant:disabled{opacity:.65;cursor:wait}</style></head>
+.admin-quick-grant{width:100%;margin-top:12px;min-height:48px;font-weight:800;font-size:14px}.admin-quick-grant:disabled{opacity:.65;cursor:wait}
+/* FULL NEW YEAR / FROST BLUE THEME */
+:root{color-scheme:light;--bg:#eaf7ff;--panel:#ffffff;--gold:#e5a928;--muted:#55738b;--pine:#dff3ff;--berry:#d94b67;--ice:#ffffff}
+html{background:#eaf7ff}
+body{background:radial-gradient(ellipse at 50% 0%,#ffffff 0%,#e9f7ff 42%,#b9e2fa 100%)!important;color:#173b56}
+body:before{content:"❄     ✧       ❅       ❄       ✧      ❅";height:100vh;color:#ffffff;opacity:.82;font-size:25px;letter-spacing:8px;line-height:105px;text-shadow:0 0 12px #71c7ff,0 0 22px #fff;animation:winterDrift 13s linear infinite}
+body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 8% 18%,#fff9 0 2px,transparent 3px),radial-gradient(circle at 88% 28%,#fff 0 2px,transparent 3px),radial-gradient(circle at 22% 72%,#fff9 0 2px,transparent 3px),radial-gradient(circle at 78% 84%,#fff 0 2px,transparent 3px);background-size:190px 190px;opacity:.7}
+.app{background:transparent;color:#173b56}
+.brand{color:#17618e;text-shadow:0 2px 0 #fff,0 0 12px #8bdcff;padding-top:14px}
+.brand:before{content:"❄️ 🔴 🟡 🎄 🔵 🟡 🔴 ❄️";color:#277ba9;text-shadow:0 0 9px #fff;letter-spacing:2px}
+.brand:after{content:"🎅🏻";font-size:20px;top:0}
+.top-balance-row,.stats,.dog-zone,.energy,.section,.note{position:relative;z-index:1}
+.balance small,.stat small,.level-meta,.tap-hint,.energy-head,.upgrade-sub,.note{color:#55738b}
+.coins{color:#173b56;text-shadow:0 1px 0 #fff}
+.dog-balance{color:#d99a16}.dog-balance small{color:#66849a}
+.legend-badge{background:linear-gradient(135deg,#e9f9ff,#b9e8ff);color:#17618e;border-color:#76cfff;box-shadow:0 0 12px #82d9ff88;text-shadow:none}
+.stat,.upgrade{background:linear-gradient(145deg,#fff,#e7f6ff);border:1px solid #a9d8f1;box-shadow:0 5px 16px #438db51c,inset 0 1px 0 #fff;color:#173b56}
+.stat b{color:#174f75}
+.stats .stat:last-child b{color:#d99a16}
+.section h2{color:#17618e;text-shadow:0 2px 0 #fff}
+.subheading{color:#2479a8}
+.level-meta{color:#52758d}
+.level-number{color:#e0a01e;text-shadow:0 0 10px #ffe4a0}
+.level-track{background:#d2eaf7;border:1px solid #8cc9e9;box-shadow:0 0 9px #9bdfff88}
+.level-fill{background:linear-gradient(90deg,#69c9f3,#fff,#f5c64c);box-shadow:0 0 12px #7ed7ff}
+.dog{background:linear-gradient(145deg,#dff5ff 0%,#a9ddf7 58%,#75bfe8 100%) padding-box,linear-gradient(135deg,#fff 0%,#8cddff 25%,#f8d36e 52%,#fff 76%,#8cddff 100%) border-box;box-shadow:0 0 10px #fff,0 0 24px #7bd5ffbb,0 0 46px #65bce988,inset 0 0 24px #fff9;filter:drop-shadow(0 16px 18px #3c83aa33)}
+@keyframes neonPulse{50%{box-shadow:0 0 15px #fff,0 0 32px #8bdfff,0 0 55px #65bce9aa,inset 0 0 24px #fff9}}
+.tap-hint{color:#39799c}
+.float{color:#e3a51f;text-shadow:0 1px 4px #fff}
+.energy{background:#ffffffa8;border:1px solid #b8e0f4;border-radius:14px;padding:10px}
+.bar{background:#d7eaf5}.fill{background:linear-gradient(90deg,#6dcaf3,#fff,#f3c24d)}
+.upgrade{border-color:#b5dff2}
+.upgrade .up-info small{color:#607e93}
+button.buy,.admin-quick-grant{background:linear-gradient(135deg,#fff1b8,#f5c64d);color:#533700;box-shadow:0 3px 9px #dca72d33}
+button.buy:disabled{background:#dcebf3;color:#8195a3}
+nav{background:linear-gradient(180deg,#f9fdffff,#d9f1fcf5);border-top:1px solid #a9d9f0;box-shadow:0 -5px 20px #4e9ac51c}
+nav button{color:#64869b}
+nav button.active{color:#0875aa}
+nav button span{text-shadow:0 1px 0 #fff}
+.winter-banner{background:radial-gradient(circle at 88% 10%,#ffffff 0,#d8f2ff 34%,#9dd8f4 100%);border:1px solid #8bcbea;box-shadow:0 8px 22px #3d8bb522,inset 0 0 22px #fff9;color:#174e70}
+.winter-banner:after{content:"🎄";filter:drop-shadow(0 3px 6px #4a9cc655)}
+.winter-kicker{color:#287da7}
+.winter-title{color:#145c87;text-shadow:0 1px 0 #fff}
+.winter-sub{color:#315f7b}
+.winter-dates{background:#ffffffc9;color:#17618e;border:1px solid #8acdec}
+.leader-switch button{background:#e5f5fd;color:#386b88;border-color:#9fd5ee}
+.leader-switch button.active{background:linear-gradient(135deg,#fff0b5,#f4c34d);color:#533700;border-color:#f4d57d;box-shadow:0 0 12px #f4c34d55}
+.winter-rank .rank{color:#1876a6}.winter-rank .leader-score b{color:#d99a16}.winter-rank .leader-avatar{border-color:#8acdec}.winter-foot{color:#52758d}
+.rank{color:#d99a16}.leader-score b{color:#d99a16}.leader-score small{color:#66849a}.leader-avatar{border-color:#a6d9ef;background:#e8f7ff}.leader-username{color:#527c94}
+.leader-you{background:#f5d16e;color:#533700}.leader-me{border-color:#e4b84b;box-shadow:0 0 10px #e4b84b55}
+.profit{background:linear-gradient(90deg,#d99a16,#f6d46e,#fff1b5,#d99a16);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+.player-announcement{background:linear-gradient(135deg,#effaff,#d6f1ff);border-color:#8acdec;color:#175b82}
+.admin-box{border-color:#a8d7eb}.admin-input{background:#f5fbff;color:#173b56;border-color:#a8d7eb}.admin-input::placeholder{color:#7d9bad}
+.admin-player{background:#f4fbff;border-color:#b8dff0}.admin-player-controls select,.admin-player-controls input{background:#fff;color:#173b56;border-color:#a8d7eb}
+.admin-history{color:#173b56}.admin-log{border-color:#c9e5f2}.admin-log b{color:#17618e}.admin-log small{color:#66849a}.admin-action-pill{background:#fff0bf;color:#77500a}
+.admin-grant-btn{background:linear-gradient(135deg,#fff1b8,#f5c64d);color:#533700}
+@media(prefers-reduced-motion:reduce){body:before,.dog{animation:none}}
+
+</style></head>
 <body><main class="app">
 <div class="brand">FNAT1K COIN</div>
 <div class="top-balance-row"><div class="legend-badge" id="legendBadge">🏆 ЛЕГЕНДА СОБАЧЕК</div><div class="balance"><small>ТВОЙ БАЛАНС</small><div class="coins"><span class="coin">◈</span> <span id="balance">0</span></div><div class="dog-balance"><span>🐶</span> <span id="dogCurrency">0</span> <small>ТАКСЫ</small></div></div></div>
