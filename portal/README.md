@@ -1,24 +1,24 @@
-# FNAT1K COIN Portal
+# FNAT1K COIN — отдельный сайт
 
-Separate static portal for the FNAT1K COIN Telegram Mini App.
+Это самостоятельный статический сайт проекта FNAT1K COIN. Он открывается в обычном браузере и не требует Telegram-авторизации, Supabase, базы данных, API или переменных окружения.
 
-## Deploy as a separate Vercel project
+Кнопка «Играть» просто ведёт в Telegram-игру: https://t.me/FnatikCoin_bot/fnat1kcoin
 
-1. Import the existing GitHub repository: `FnatikSrnag/fnat1k-coin`.
-2. Create a **new Vercel project** (do not change the existing FNAT1K COIN game project).
-3. In Project Settings → Build and Deployment, set **Root Directory** to `portal`.
-4. Framework preset: **Other**. No build command is required; the output is the root directory.
-5. Deploy the project and copy its HTTPS URL.
+## Как опубликовать на Vercel
 
-## Connect it to Telegram
+1. Открой Vercel и нажми **Add New → Project**.
+2. Импортируй репозиторий `FnatikSrnag/fnat1k-coin`.
+3. Создай **новый отдельный проект**. Не меняй настройки уже опубликованной игры.
+4. В настройках импорта укажи **Root Directory: portal**.
+5. Framework Preset выбери **Other**.
+6. Build Command оставь пустой, Output Directory и Install Command тоже не заполняй.
+7. Нажми **Deploy**.
 
-The portal uses Telegram Mini App `initData` and the existing Supabase Edge Function:
-`/functions/v1/player-save` with action `leaderboard`.
+После публикации Vercel выдаст отдельную ссылку на сайт. Его можно будет открывать напрямую в любом браузере.
 
-To make the portal open as a Telegram Mini App, configure a separate Mini App entry in @BotFather (for example with `/newapp`) and set its Web App URL to the new Vercel URL. Keep the existing game Mini App and its URL unchanged. Use a short name such as `fnat1kportal` if Telegram allows it.
+## Важно
 
-The portal does not accept a Telegram username as proof of identity. It only requests private player data after Telegram provides signed Mini App initData, which the existing Supabase Edge Function verifies with the bot token.
-
-## Data
-
-The portal currently reads the global leaderboard and the signed-in player's public game statistics from the existing `player-save` Edge Function. It does not write or change balances.
+- Сайт и Telegram-игра — два отдельных проекта.
+- Этот сайт не подключается к Supabase и не читает игровые данные.
+- Изменения в папке `portal` не меняют исходный файл игры в корне репозитория.
+- Чтобы обновить сайт, достаточно отправить изменения в папку `portal` в GitHub; Vercel автоматически пересоберёт сайт, если включён Git Deployments.
