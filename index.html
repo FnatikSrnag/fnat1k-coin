@@ -129,7 +129,8 @@ function renderLeaderboard(data){
   const username=p.username?'<small class="leader-username">@'+esc(p.username)+'</small>':'';
   const avatar=(typeof p.photoUrl==='string'&&p.photoUrl.startsWith('https://'))?'<img class="leader-avatar" src="'+esc(p.photoUrl)+'" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">':'';
   const fallback='<div class="leader-avatar leader-avatar-fallback" style="'+(avatar?'display:none':'')+'">🐶</div>';
-  const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1);
+  const rank=Number(p.rank)||i+1;
+  const medal=rank===1?'🥇':rank===2?'🥈':rank===3?'🥉':'#'+rank;
   const href=typeof p.telegramLink==='string'&&(/^(https:\/\/t\.me\/|tg:\/\/user\?id=)/).test(p.telegramLink)?p.telegramLink:'';
   const content='<div class="upgrade leaderboard-row '+(p.isMe?'leader-me':'')+'"><div class="rank">'+medal+'</div><div class="leader-avatar-wrap">'+avatar+fallback+'</div><div class="up-info"><b>'+name+(p.isMe?' <span class="leader-you">ВЫ</span>':'')+adminBadge+'</b>'+username+'<small>'+fmt(p.taps)+' тапов · уровень '+p.level+'</small></div><div class="leader-score"><b>◈ '+fmt(p.coins)+'</b><small>🐶 '+fmt(p.taksas)+'</small></div></div>';
   return href?'<a class="leader-link" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+content+'</a>':content;
