@@ -280,7 +280,7 @@ const skins=[
 {id:'redhoodie',name:'Красная толстовка',icon:'🧥',type:'coin',cost:1000,filter:'none',accessory:'<path d="M73 145 L94 132 L112 151 L130 132 L151 145 L141 223 L83 223Z" fill="#d7192d" stroke="#7d0d1b" stroke-width="4"/><path d="M92 137 Q112 117 132 137 L128 159 L96 159Z" fill="#a90e20" stroke="#6d0916" stroke-width="4"/><path d="M103 160 L106 183 M121 160 L118 183" stroke="#fff" stroke-width="3"/><path d="M112 185 L122 195 L112 205 L102 195Z" fill="#fff"/>'}
 ];
 skins.push({id:'newyear2027',name:'Такса 2027 — Секретный подарок',icon:'🎆',type:'special',filter:'saturate(1.2) brightness(1.08)',multiplier:2,accessory:'<path d="M75 76 L86 43 L110 61 L132 40 L151 76Z" fill="#f3d16f" stroke="#9b6b22" stroke-width="4"/><path d="M88 72 L112 87 L137 72" fill="none" stroke="#e8f6ff" stroke-width="5"/><circle cx="112" cy="61" r="7" fill="#fff2bd" stroke="#c18a2e" stroke-width="3"/>'});
-const SUPABASE_URL='https://xyslyygvtcakjwjjzszl.supabase.co';const SUPABASE_PUBLISHABLE_KEY='sb_publishable_iK7sMkVAgYzLAxBNHR1apQ_6_-8eHVu';const CLOUD_FUNCTION=SUPABASE_URL+'/functions/v1/player-save';const AIRDROP_FUNCTION=SUPABASE_URL+'/functions/v1/airdrop-exchange';const AIRDROP_RATE=10000000;let airdropPoints=0,airdropBusy=false,airdropExchangeInProgress=false;const ADMIN_FUNCTION=SUPABASE_URL+'/functions/v1/admin-tools';let isAdmin=false;const REGISTER_FUNCTION=SUPABASE_URL+'/functions/v1/register-player';const LEADERBOARD_FUNCTION=SUPABASE_URL+'/functions/v1/players';let cloudReady=false,cloudTimer=null;
+const SUPABASE_URL='https://xyslyygvtcakjwjjzszl.supabase.co';const SUPABASE_PUBLISHABLE_KEY='sb_publishable_iK7sMkVAgYzLAxBNHR1apQ_6_-8eHVu';const CLOUD_FUNCTION=SUPABASE_URL+'/functions/v1/player-save';const AIRDROP_FUNCTION=SUPABASE_URL+'/functions/v1/airdrop-exchange';const AIRDROP_RATE=10000000;const airdropCacheKey='fnat1k_airdrop_v1_'+String(tg?.initDataUnsafe?.user?.id||'guest');let airdropPoints=(()=>{try{return Math.max(0,Number(localStorage.getItem(airdropCacheKey))||0)}catch(_){return 0}})(),airdropBusy=false,airdropExchangeInProgress=false;const ADMIN_FUNCTION=SUPABASE_URL+'/functions/v1/admin-tools';let isAdmin=false;const REGISTER_FUNCTION=SUPABASE_URL+'/functions/v1/register-player';const LEADERBOARD_FUNCTION=SUPABASE_URL+'/functions/v1/players';let cloudReady=false,cloudTimer=null;
 async function callSupabaseFunction(url,payload={}){return fetch(url,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({...payload,initData:tg?.initData||''})})}
 
 async function loadSponsoredAd(){
@@ -429,13 +429,14 @@ function renderAirdrop(){
  button.textContent=airdropBusy?'ОБМЕН ВЫПОЛНЯЕТСЯ...':!cloudReady?'ПОДКЛЮЧАЕМ БАЗУ...':units>0?'ОБМЕНЯТЬ '+fmt(converted)+' → '+fmt(units)+' 🪙':'НУЖНО 10 000 000 МОНЕТ';
 }
 async function loadAirdropBalance(){
- if(!tg?.initData)return;
+ if(!tg?.initData){$('airdropStatus').textContent='Открой FNAT1K COIN через Telegram, чтобы загрузить облачный Airdrop-баланс.';renderAirdrop();return}
  try{
   const r=await airdropCall('balance'),d=await r.json();
   if(!r.ok||!d.ok)throw new Error(d.error||'Не удалось загрузить баланс');
   airdropPoints=Math.max(0,Number(d.points)||0);
-  $('airdropStatus').textContent='Баланс Airdrop синхронизирован с базой данных.';
- }catch(e){$('airdropStatus').textContent='Не удалось загрузить Airdrop: '+e.message;console.warn('Airdrop balance load failed:',e)}
+  try{localStorage.setItem(airdropCacheKey,String(airdropPoints))}catch(_){}
+  $('airdropStatus').textContent='Облачный баланс загружен: '+fmt(airdropPoints)+' Golden Dog Coins.';
+ }catch(e){$('airdropStatus').textContent='Не удалось обновить облачный баланс. Показываем последнее сохранённое значение: '+fmt(airdropPoints)+'.';console.warn('Airdrop balance load failed:',e)}
  renderAirdrop();
 }
 async function flushCloudSaveBeforeExchange(){
@@ -462,7 +463,8 @@ async function exchangeAirdrop(){
   const earnedDuringExchange=Math.max(0,(Number(s.coins)||0)-baseCoins);
   s.coins=Math.max(0,Number(d.remaining_coins)||0)+earnedDuringExchange;
   airdropPoints=Math.max(0,Number(d.points)||0);
-  $('airdropStatus').textContent='Успешно! Получено '+fmt(d.exchanged)+' золотых монеток таксы.';
+  try{localStorage.setItem(airdropCacheKey,String(airdropPoints))}catch(_){}
+  $('airdropStatus').textContent='Успешно! Получено '+fmt(d.exchanged)+' золотых монеток таксы. Всего на балансе: '+fmt(airdropPoints)+'.';
   tg?.HapticFeedback?.notificationOccurred?.('success');
   render();save(false);
  }catch(e){
