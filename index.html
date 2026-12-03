@@ -276,7 +276,7 @@ function renderLeaderboard(data){
  const renderPlayer=(p,i)=>{
   const esc=escapeLeaderboardText, name=esc(p.name||'Игрок FNAT1K');
   const adminBadge=p.isAdmin?'<span class="leader-admin">АДМИН</span>':'';
-  const username='';
+  const username=isAdmin&&typeof p.username==='string'&&p.username?' <small class="leader-username">@'+esc(p.username)+'</small>':'';
   const avatar=(typeof p.photoUrl==='string'&&p.photoUrl.startsWith('https://'))?'<img class="leader-avatar" src="'+esc(p.photoUrl)+'" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">':'';
   const fallback='<div class="leader-avatar leader-avatar-fallback" style="'+(avatar?'display:none':'')+'">🐶</div>';
   const rank=Number(p.rank)||i+1, medal=rank===1?'🥇':rank===2?'🥈':rank===3?'🥉':'#'+rank;
@@ -285,6 +285,7 @@ function renderLeaderboard(data){
   const detail=seasonal?fmt(score)+' сезонных очков':fmt(p.taps)+' тапов · уровень '+p.level;
   const right=seasonal?'<b>❄️ '+fmt(score)+'</b><small>Зимний сезон</small>':'<b>◈ '+fmt(p.coins)+'</b><small>🐶 '+fmt(p.taksas)+'</small>';
   const content='<div class="upgrade leaderboard-row '+(seasonal?'winter-rank ':'')+(p.isMe?'leader-me':'')+'"><div class="rank">'+medal+'</div><div class="leader-avatar-wrap">'+avatar+fallback+'</div><div class="up-info"><b>'+name+(p.isMe?' <span class="leader-you">ВЫ</span>':'')+adminBadge+'</b>'+username+'<small>'+detail+'</small></div><div class="leader-score">'+right+'</div></div>';
+  if(isAdmin&&href){const safeHref=esc(href);return '<a class="leader-link" href="'+safeHref+'" target="_blank" rel="noopener noreferrer">'+content+'</a>';}
   return content;
  };
  let rows=players.map((p,i)=>renderPlayer(p,i)).join('');
