@@ -435,7 +435,7 @@ async function loadAirdropBalance(){
   if(!r.ok||!d.ok)throw new Error(d.error||'Не удалось загрузить баланс');
   airdropPoints=Math.max(0,Number(d.points)||0);
   try{localStorage.setItem(airdropCacheKey,String(airdropPoints))}catch(_){}
-  $('airdropStatus').textContent='Облачный баланс загружен: '+fmt(airdropPoints)+' Golden Dog Coins.';
+  $('airdropStatus').textContent='Облачный баланс: '+fmt(airdropPoints)+' Golden Dog Coins · всего обменяно: '+fmt(Number(d.total_converted)||0)+' игровых монет.';
  }catch(e){$('airdropStatus').textContent='Не удалось обновить облачный баланс. Показываем последнее сохранённое значение: '+fmt(airdropPoints)+'.';console.warn('Airdrop balance load failed:',e)}
  renderAirdrop();
 }
