@@ -131,7 +131,7 @@ nav button{color:#5d7c91}nav button.active{color:#176b9b}
 .sponsor-card.visible{display:block}.sponsor-label{font-size:10px;font-weight:900;letter-spacing:1.5px;color:#527c94}.sponsor-title{font-size:16px;font-weight:1000;color:#155d86;margin:6px 0}.sponsor-description{font-size:12px;line-height:1.5;color:#42677f}.sponsor-cta{display:inline-block;margin-top:11px;padding:9px 13px;border-radius:10px;background:linear-gradient(135deg,#fff1b8,#f5c64d);color:#533700;font-size:12px;font-weight:900;text-decoration:none}.sponsor-disclaimer{font-size:9px;color:#68869a;margin-top:8px}
 .sponsor-admin-fields{width:100%;display:grid;gap:8px;margin-top:10px}.sponsor-admin-fields input,.sponsor-admin-fields textarea{width:100%;padding:11px;border:1px solid #a8d7eb;border-radius:10px;background:#f5fbff;color:#173b56;font:inherit;user-select:text}.sponsor-admin-fields textarea{min-height:74px;resize:vertical}
 
-</style></head>
+.admin-activity{width:100%;margin-top:12px}.admin-activity-summary{font-size:12px;line-height:1.8;color:#e8c477;margin:8px 0}.admin-activity-list{display:grid;gap:8px;margin-top:12px}.admin-activity-player{background:#151515;border:1px solid #4e4129;border-radius:10px;padding:11px;font-size:12px;line-height:1.65;overflow-wrap:anywhere}.admin-activity-player b{color:#ffe09a}.admin-activity-player small{display:block;color:#aaa}.admin-activity-player .activity-status{display:inline-block;padding:2px 7px;border-radius:6px;background:#302a1d;color:#f2d18a;font-size:10px;margin:3px 0 6px}.admin-activity-player a{color:#86c9ed;text-decoration:none}.admin-activity-empty{padding:12px;color:#aaa;font-size:12px}</style></head>
 <body><main class="app">
 <div class="brand">FNAT1K COIN</div>
 <div class="top-balance-row"><div class="legend-badge" id="legendBadge">🏆 ЛЕГЕНДА СОБАЧЕК</div><div class="balance"><small>ТВОЙ БАЛАНС</small><div class="coins"><span class="coin">◈</span> <span id="balance">0</span></div><div class="dog-balance"><span>🐶</span> <span id="dogCurrency">0</span> <small>ТАКСЫ</small></div></div></div>
@@ -198,6 +198,8 @@ nav button{color:#5d7c91}nav button.active{color:#176b9b}
 <div class="upgrade admin-box"><div class="up-info"><b>◈ 100 000 000 коинов</b><small>Мгновенно добавить 100 миллионов коинов себе.</small><button class="buy admin-quick-grant" id="adminGrantCoins">Забрать 100 000 000 коинов</button></div></div>
 <div class="upgrade admin-box"><div class="up-info"><b>🐶 1 000 000 такс</b><small>Мгновенно добавить 1 миллион такс себе.</small><button class="buy admin-quick-grant" id="adminGrantTaksas">Забрать 1 000 000 такс</button></div></div>
 <div class="upgrade admin-box"><div class="up-info"><b>📊 Статистика игры</b><small>Общее состояние FNAT1K COIN.</small><button class="buy" id="adminStatsButton">Обновить статистику</button><div id="adminStatsResult" class="admin-result">Нажми «Обновить статистику».</div></div></div>
+<div class="upgrade admin-box"><div class="up-info"><b>👥 Активность игроков</b><small>Все зарегистрированные игроки: последний визит, сохранения и игровой прогресс. Доступно только администраторам.</small><button class="buy" id="adminActivityButton">Открыть список игроков</button><div id="adminActivityPanel" class="admin-activity" style="display:none"><div class="admin-activity-summary" id="adminActivitySummary">Загрузка...</div><input class="admin-input" id="adminActivitySearch" type="search" maxlength="80" placeholder="Поиск по имени, @нику или Telegram ID"><select class="admin-input" id="adminActivityFilter"><option value="all">Все игроки</option><option value="recent">Заходили за 5 минут</option><option value="today">Заходили за 24 часа</option><option value="week">Заходили за 7 дней</option><option value="old">Не заходили больше 7 дней</option><option value="never">Нет данных о визите</option></select><button class="buy" id="adminActivityRefresh">↻ Обновить список</button><div class="admin-result" id="adminActivityStatus">Список ещё не загружен.</div><div id="adminActivityList" class="admin-activity-list"></div></div></div></div>
+
 <div class="upgrade admin-box"><div class="up-info"><b>📜 История действий администраторов</b><small>Общий журнал для всех трёх администраторов: кто пополнил баланс и когда.</small><button class="buy" id="adminHistoryButton">Обновить историю</button><div id="adminHistoryList" class="admin-history"><div class="note">Загрузи историю действий.</div></div></div></div>
 <div class="upgrade admin-box"><div class="up-info"><b>📢 FNAT1K ADS — рекламная карточка</b><small>Публикуй согласованную рекламу партнёра на главной странице игры.</small><div class="sponsor-admin-fields"><input id="adSponsor" maxlength="80" placeholder="Название рекламодателя"><input id="adTitle" maxlength="100" placeholder="Заголовок рекламы"><textarea id="adDescription" maxlength="240" placeholder="Краткое описание рекламного предложения"></textarea><input id="adButtonText" maxlength="32" placeholder="Текст кнопки, например Подробнее"><input id="adTargetUrl" maxlength="500" type="url" placeholder="Ссылка https://..."></div><label style="display:flex;align-items:center;gap:8px;margin:12px 0;font-size:12px"><input id="adActive" type="checkbox"> Показывать рекламу игрокам</label><button class="buy" id="adSaveButton">Сохранить рекламную карточку</button><div class="admin-result" id="adStatus">Рекламная карточка пока не загружена.</div></div></div>
 <div class="note" id="adminStatus">Пополнение доступно только трём назначенным администраторам.</div>
@@ -326,6 +328,45 @@ $('adminGrantCoins')?.addEventListener('click',()=>quickAdminGrant('coins',10000
 $('adminGrantTaksas')?.addEventListener('click',()=>quickAdminGrant('taksas',1000000,'adminGrantTaksas'));
 async function loadAdminStats(){if(!isAdmin)return;$('adminStatsResult').textContent='Загружаем...';try{const r=await adminCall({action:'stats'}),d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||'Ошибка');$('adminStatsResult').innerHTML='Игроков: <b>'+fmt(d.totalPlayers)+'</b><br>Сохранений: <b>'+fmt(d.savedPlayers)+'</b><br>Всего тапов: <b>'+fmt(d.taps)+'</b><br>Коинов у игроков: <b>'+fmt(d.coins)+'</b><br>Такс у игроков: <b>'+fmt(d.taksas)+'</b>'}catch(e){$('adminStatsResult').textContent='Ошибка: '+e.message}}
 $('adminStatsButton')?.addEventListener('click',loadAdminStats);
+let adminActivityCache=[];
+function activityAge(lastVisit){if(!lastVisit)return 'never';const age=Date.now()-new Date(lastVisit).getTime();if(!Number.isFinite(age))return 'never';if(age<=5*60*1000)return 'recent';if(age<=24*60*60*1000)return 'today';if(age<=7*24*60*60*1000)return 'week';return 'old'}
+function activityStatus(lastVisit){const state=activityAge(lastVisit);if(state==='recent')return '🟢 Заходил в последние 5 минут';if(state==='today')return '🔵 Заходил за последние 24 часа';if(state==='week')return '🟡 Заходил за последние 7 дней';if(state==='old')return '⚪ Не заходил больше 7 дней';return '⚫ Дата визита неизвестна'}
+function activityDate(value){if(!value)return 'Нет данных';const date=new Date(value);return Number.isFinite(date.getTime())?date.toLocaleString('ru-RU'):'Нет данных'}
+function renderAdminActivity(){
+ const term=String($('adminActivitySearch').value||'').trim().toLowerCase().replace(/^@/,'');
+ const filter=$('adminActivityFilter').value;
+ const filtered=adminActivityCache.filter(p=>{
+  const hay=[p.name,p.username,p.telegramId].join(' ').toLowerCase();
+  return (!term||hay.includes(term))&&(filter==='all'||activityAge(p.lastVisit)===filter);
+ });
+ $('adminActivityStatus').textContent='Показано '+fmt(filtered.length)+' из '+fmt(adminActivityCache.length)+' игроков';
+ if(!filtered.length){$('adminActivityList').innerHTML='<div class="admin-activity-empty">Игроки по этому фильтру не найдены.</div>';return}
+ $('adminActivityList').innerHTML=filtered.map(p=>{
+  const username=p.username?'@'+adminEsc(p.username):'Ник не указан';
+  const contact=p.username?'https://t.me/'+encodeURIComponent(p.username):'tg://user?id='+encodeURIComponent(p.telegramId);
+  return '<div class="admin-activity-player"><b>'+adminEsc(p.name||'Игрок FNAT1K')+'</b><br><small>'+adminEsc(username)+' · ID '+adminEsc(p.telegramId)+'</small><span class="activity-status">'+activityStatus(p.lastVisit)+'</span><small>Последний визит: <b>'+activityDate(p.lastVisit)+'</b></small><small>Регистрация: '+activityDate(p.createdAt)+' · '+(p.hasSave?'Сохранение есть':'Сохранение ещё не создано')+'</small><small>Тапы: <b>'+fmt(p.taps)+'</b> · Уровень: <b>'+fmt(p.level)+'</b></small><small>◈ '+fmt(p.coins)+' коинов · 🐶 '+fmt(p.taksas)+' такс · ❄️ '+fmt(p.seasonTaps)+' сезонных очков</small><a href="'+adminEsc(contact)+'" target="_blank" rel="noopener noreferrer">Открыть Telegram-профиль ↗</a></div>'
+ }).join('');
+}
+async function loadAdminActivity(){
+ if(!isAdmin)return;
+ $('adminActivityPanel').style.display='block';
+ $('adminActivityList').innerHTML='<div class="note">Загружаем игроков...</div>';
+ $('adminActivityStatus').textContent='Запрашиваем полный список...';
+ $('adminActivityButton').disabled=true;
+ try{
+  const r=await adminCall({action:'player_activity'}),d=await r.json();
+  if(!r.ok||!d.ok)throw new Error(d.error||'Не удалось загрузить список');
+  adminActivityCache=Array.isArray(d.players)?d.players:[];
+  $('adminActivitySummary').innerHTML='Всего профилей: <b>'+fmt(d.registeredPlayers)+'</b> · Сохранений: <b>'+fmt(d.savedPlayers)+'</b> · Всего записей: <b>'+fmt(d.totalPlayers)+'</b><br><small>Обновлено: '+activityDate(d.generatedAt)+'. Визит определяется по последнему обновлению профиля/сохранения.</small>';
+  renderAdminActivity();
+ }catch(e){$('adminActivityStatus').textContent='Ошибка: '+e.message;$('adminActivityList').innerHTML=''}
+ finally{$('adminActivityButton').disabled=false}
+}
+$('adminActivityButton')?.addEventListener('click',loadAdminActivity);
+$('adminActivityRefresh')?.addEventListener('click',loadAdminActivity);
+$('adminActivitySearch')?.addEventListener('input',renderAdminActivity);
+$('adminActivityFilter')?.addEventListener('change',renderAdminActivity);
+
 async function loadAdminHistory(){if(!isAdmin)return;$('adminHistoryList').innerHTML='<div class="note">Загружаем журнал...</div>';try{const r=await adminCall({action:'history'}),d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||'Ошибка');if(!d.history.length){$('adminHistoryList').innerHTML='<div class="note">Пока действий нет. Новые выдачи и объявления будут записываться здесь.</div>';return}$('adminHistoryList').innerHTML=d.history.map(x=>{const when=new Date(x.created_at).toLocaleString('ru-RU');let desc='';if(x.action==='grant'||x.action==='self_grant')desc='Выдал <b>'+fmt(x.amount)+' '+(x.currency==='coins'?'коинов':'такс')+'</b> игроку <b>'+adminEsc(x.target_name||'Игрок')+'</b> (ID '+x.target_telegram_id+').';else if(x.action==='announcement')desc='Опубликовал объявление: «'+adminEsc(x.details?.message||'')+'»';else desc=adminEsc(x.action);return '<div class="admin-log"><b>'+adminEsc(x.admin_name||'Администратор')+'</b> <span class="admin-action-pill">'+((x.action==='grant'||x.action==='self_grant')?'ПОПОЛНЕНИЕ':'ДЕЙСТВИЕ')+'</span><br>'+desc+'<small>@'+adminEsc(x.admin_username||'—')+' · ID '+x.admin_telegram_id+' · '+when+'</small></div>'}).join('')}catch(e){$('adminHistoryList').textContent='Ошибка загрузки истории: '+e.message}}
 $('adminHistoryButton')?.addEventListener('click',loadAdminHistory);
 async function syncCloud(){if(!tg?.initData)return;try{const profileResponse=await registerPlayer();if(!profileResponse.ok)throw new Error('Profile registration HTTP '+profileResponse.status);console.log('FNAT1K player profile registered')}catch(e){console.warn('FNAT1K profile registration failed:',e)}try{const r=await cloudCall({action:'load'});if(!r.ok)throw new Error('Cloud load HTTP '+r.status);const result=await r.json();if(result.save&&typeof result.save==='object'){s={...defaults,...result.save};s.business=s.business||{};s.taksas=s.taksas||0;s.tapPower=Math.max(5,Number(s.tapPower)||5);s.tapLvl=Math.max(0,Number(s.tapLvl)||0);s.claimedTasks=s.claimedTasks||{};s.ownedSkins=s.ownedSkins||['classic'];s.activeSkin=s.activeSkin||'classic';const savedAt=Number(s.last)||Date.now();const offlineMs=Math.min(30*24*60*60*1000,Math.max(0,Date.now()-savedAt));if(offlineMs>0){s.coins=(Number(s.coins)||0)+(offlineMs/3600000)*income()}s.last=Date.now();render();save(false)}cloudReady=true;lastCloudSaveAt=Date.now();if(!result.save)queueCloudSave()}catch(e){console.warn('FNAT1K cloud sync unavailable; local save remains active:',e)}}
