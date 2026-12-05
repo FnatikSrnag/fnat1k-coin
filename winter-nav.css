@@ -60,3 +60,34 @@ nav button:focus-visible{outline:2px solid #76c9ec;outline-offset:2px}
   nav button,nav button span{transition:none}
   nav button.active::after{animation:none}
 }
+
+/* Custom illustrated winter icon set */
+.winter-nav-icon{
+  width:27px;height:27px;margin:0 auto 4px!important;
+  display:flex!important;align-items:center;justify-content:center;
+  color:#6ca9c8;
+}
+.winter-nav-icon svg{
+  width:25px;height:25px;display:block;overflow:visible;
+  filter:drop-shadow(0 1px 0 #fff);
+}
+nav button.active .winter-nav-icon{color:#147eae}
+nav button.active .winter-nav-icon svg{
+  filter:drop-shadow(0 0 4px rgba(89,190,231,.55));
+}
+.upgrade-rocket{
+  width:48px;height:48px;flex:0 0 48px;
+  border-radius:15px;
+  display:flex;align-items:center;justify-content:center;
+  color:#2685b4;
+  background:linear-gradient(145deg,#fff,#d9f2ff);
+  border:1px solid #a9d9f0;
+  box-shadow:0 4px 12px rgba(66,151,192,.16),inset 0 1px 0 #fff;
+}
+.upgrade-rocket .winter-nav-icon{width:34px;height:34px;margin:0!important;color:#2589b8}
+.upgrade-rocket .winter-nav-icon svg{width:32px;height:32px}
+@media(max-width:360px){
+  .winter-nav-icon{width:23px;height:23px}
+  .winter-nav-icon svg{width:22px;height:22px}
+  nav button{font-size:9px!important}
+}
