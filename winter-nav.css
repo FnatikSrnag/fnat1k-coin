@@ -1,0 +1,62 @@
+/* FNAT1K COIN — Winter Garland Navigation */
+nav{
+  background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(226,244,253,.98))!important;
+  border-top:1px solid #b9deef!important;
+  box-shadow:0 -8px 26px rgba(67,145,184,.16),inset 0 1px 0 #fff!important;
+  padding:9px 8px max(13px,env(safe-area-inset-bottom))!important;
+  overflow:visible;
+}
+nav button{
+  position:relative;
+  isolation:isolate;
+  color:#6f91a5!important;
+  border-radius:14px!important;
+  padding:7px 2px 12px!important;
+  font-weight:750!important;
+  transition:transform .24s ease,color .24s ease,background .24s ease,filter .24s ease;
+}
+nav button span{
+  display:block;
+  font-size:20px!important;
+  margin-bottom:3px!important;
+  transition:transform .24s ease,filter .24s ease;
+}
+nav button.active{
+  color:#1475a4!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(211,240,252,.72))!important;
+  box-shadow:0 3px 12px rgba(83,166,205,.14),inset 0 0 0 1px rgba(151,213,238,.48)!important;
+  transform:translateY(-3px);
+  filter:drop-shadow(0 2px 5px rgba(85,177,218,.18));
+}
+nav button.active span{
+  transform:translateY(-1px) scale(1.08);
+  filter:drop-shadow(0 2px 5px rgba(79,180,224,.35));
+}
+nav button.active::after{
+  content:"";
+  position:absolute;
+  left:15%;
+  right:15%;
+  bottom:3px;
+  height:8px;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 8% 50%,#ff6577 0 2px,transparent 3.2px),
+    radial-gradient(circle at 29% 50%,#ffc94f 0 2px,transparent 3.2px),
+    radial-gradient(circle at 50% 50%,#61c9f2 0 2px,transparent 3.2px),
+    radial-gradient(circle at 71% 50%,#71d7a2 0 2px,transparent 3.2px),
+    radial-gradient(circle at 92% 50%,#ff9b55 0 2px,transparent 3.2px);
+  filter:drop-shadow(0 0 3px rgba(88,190,232,.8));
+  animation:garlandTwinkle 1.8s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+nav button:active{transform:translateY(-1px) scale(.97)}
+nav button:focus-visible{outline:2px solid #76c9ec;outline-offset:2px}
+@keyframes garlandTwinkle{
+  0%{opacity:.68;filter:drop-shadow(0 0 2px rgba(88,190,232,.55))}
+  100%{opacity:1;filter:drop-shadow(0 0 6px rgba(88,190,232,.95))}
+}
+@media(prefers-reduced-motion:reduce){
+  nav button,nav button span{transition:none}
+  nav button.active::after{animation:none}
+}
