@@ -143,6 +143,8 @@ nav button{color:#5d7c91}nav button.active{color:#176b9b}
 
 /* FNAT1K custom currency identity */
 .currency-icon{display:inline-flex;align-items:center;justify-content:center;vertical-align:-.22em;flex:0 0 auto;width:1.12em;height:1.12em;line-height:1;margin-right:.12em}.currency-icon svg{display:block;width:100%;height:100%;overflow:visible}.currency-coin{filter:drop-shadow(0 1px 2px #b77c1b66)}.currency-taksa{filter:drop-shadow(0 1px 1px #63351f55)}.balance .coins .currency-icon{width:1.02em;height:1.02em}.dog-balance .currency-icon{width:1.22em;height:1.22em;margin-right:3px}.leader-score .currency-icon{width:1em;height:1em}.daily-day .currency-icon{width:1em;height:1em}
+/* CLAN LEADERBOARD */
+.clan-leader-row{align-items:center;gap:8px}.clan-leader-row .rank{font-size:17px;flex:0 0 34px}.clan-rank-tag{color:#28749b;font-size:11px}.clan-rank-progress{height:6px;border-radius:20px;background:#c4dce9;overflow:hidden;margin:7px 0 4px}.clan-rank-progress i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#65bce8,#f0c65b)}
 </style><link rel="stylesheet" href="/winter-2027.css"></head>
 <body><main class="app">
 <div class="brand">FNAT1K COIN</div>
@@ -201,7 +203,7 @@ nav button{color:#5d7c91}nav button.active{color:#176b9b}
 <section class="section" id="upgrades"><h2>🚀 Улучшения</h2><p class="upgrade-sub">Усиливай каждый тап и развивай бизнес своей таксы.</p><div id="tapUpgrade"></div><h3 class="subheading">Автоматический доход</h3><div id="businessUpgrades"></div></section>
 <section class="section" id="dailyGifts"><h2>🎁 Новогодний марафон</h2><p class="upgrade-sub">30 дней подарков от FNAT1K COIN. Заходи каждый день и открывай новую награду.</p><div class="winter-banner"><div class="winter-kicker">FNAT1K COIN · HOLIDAY EVENT</div><div class="winter-title">Календарь подарков</div><div class="winter-sub">Каждый день — новый сюрприз. 31 декабря ждёт секретная награда для самых активных игроков.</div><div class="winter-dates">❄️ 2–31 декабря 2026</div></div><div class="upgrade"><div class="up-info"><b id="dailyClaimCount">Получено: 0 из 29 подарков</b><small id="dailyClaimHint">Собери 25 подарков, чтобы открыть главный сюрприз.</small></div></div><div class="daily-grid" id="dailyGrid"></div><button class="daily-claim" id="claimDailyGift" disabled>Подарок пока закрыт</button><div class="daily-note" id="dailyStatus">Подарок можно забрать только в соответствующий день. Пропущенные дни не переносятся.</div><button class="buy" id="dailyBack" style="width:100%;margin-top:10px">← Вернуться в игру</button></section><section class="section" id="skins"><h2>🐕 Скины таксы</h2><p class="upgrade-sub">Открывай образы, собирай коллекцию и выбирай любимый скин.</p><div id="skinList"></div><button class="buy" id="skinsBack" type="button" style="width:100%;margin-top:12px">← Вернуться к таксе</button></section><section class="section" id="tasks"><h2>Задания</h2><p class="upgrade-sub">Выполняй задания и получай таксы — особую валюту для редких скинов.</p><div id="taskList"></div></section>
 
-<section class="section" id="leaderboard"><div class="winter-banner"><div class="winter-kicker">❄️ FNAT1K COIN · SPECIAL EVENT</div><div class="winter-title">Зимний сезон 2026–2027</div><div class="winter-sub">Новогодняя гонка такс! Нажимай, набирай сезонные очки и поднимайся в зимнем топе.</div><div class="winter-dates">🎄 2 декабря — 28 февраля</div></div><div class="leader-switch"><button class="active" data-leader-mode="season">❄️ Зимний сезон</button><button data-leader-mode="overall">🏆 Общий топ</button></div><div class="upgrade" style="justify-content:space-between"><div class="up-info"><b id="leaderboardCount">Загрузка игроков...</b><small id="myRank">Твоё место: —</small></div><button class="buy" id="refreshLeaderboard">↻ Обновить</button></div><div id="leaderboardList"><div class="note">Загружаем рейтинг...</div></div><div class="winter-foot" id="leaderboardFoot">🎁 Каждый тап в зимнем сезоне приносит сезонное очко · Финиш 28 февраля</div></section>
+<section class="section" id="leaderboard"><div class="winter-banner"><div class="winter-kicker">❄️ FNAT1K COIN · SPECIAL EVENT</div><div class="winter-title">Зимний сезон 2026–2027</div><div class="winter-sub">Новогодняя гонка такс! Нажимай, набирай сезонные очки и поднимайся в зимнем топе.</div><div class="winter-dates">🎄 2 декабря — 28 февраля</div></div><div class="leader-switch"><button class="active" data-leader-mode="season">❄️ Сезон</button><button data-leader-mode="overall">🏆 Игроки</button><button data-leader-mode="clans">🐾 Кланы</button></div><div class="upgrade" style="justify-content:space-between"><div class="up-info"><b id="leaderboardCount">Загрузка игроков...</b><small id="myRank">Твоё место: —</small></div><button class="buy" id="refreshLeaderboard">↻ Обновить</button></div><div id="leaderboardList"><div class="note">Загружаем рейтинг...</div></div><div class="winter-foot" id="leaderboardFoot">🎁 Каждый тап в зимнем сезоне приносит сезонное очко · Финиш 28 февраля</div></section>
 
 <section class="section" id="profile"><h2>Профиль</h2><div class="upgrade" id="legendProfile"><div class="up-icon">🏆</div><div class="up-info"><b id="legendProfileTitle">Путь к легенде собачек</b><small id="legendProfileText">Дойди до 1000 уровня, чтобы получить легендарное звание!</small></div></div><div class="upgrade"><div class="up-icon">🐶</div><div class="up-info"><b id="playerName">Игрок FNAT1K</b><small>Твой игровой профиль</small></div></div><div class="upgrade daily-title-card" id="newYearTitleCard" style="display:none"><div class="up-icon">🎖️</div><div class="up-info"><b>ХРАНИТЕЛЬ НОВОГО ГОДА</b><small>Эксклюзивное звание за секретный подарок 31 декабря 2026 года</small></div></div><div class="upgrade"><div class="up-info"><b>Всего нажатий</b><small id="totalTaps">0</small></div></div><div class="upgrade" id="adminEntry" style="display:none"><div class="up-icon">🛠️</div><div class="up-info"><b>Панель администратора</b><small>Управление FNAT1K COIN</small></div><button class="buy" id="openAdminPanel">Открыть</button></div><div class="note">Прогресс сохраняется в облаке FNAT1K COIN.</div><div class="upgrade" style="display:block"><b>💬 Поддержка FNAT1K COIN</b><small style="display:block;margin:7px 0 10px;color:#66849a">Если возник вопрос — напиши одному из администраторов:</small><a class="leader-link" href="https://t.me/Xbklk" target="_blank" rel="noopener noreferrer" style="padding:7px 0;color:#17618e">• @Xbklk</a><a class="leader-link" href="https://t.me/akimmm_88" target="_blank" rel="noopener noreferrer" style="padding:7px 0;color:#17618e">• @akimmm_88</a><a class="leader-link" href="https://t.me/fnatikofficial" target="_blank" rel="noopener noreferrer" style="padding:7px 0;color:#17618e">• @fnatikofficial (Falconia)</a></div></section>
 <section class="section" id="adminPanel">
@@ -307,7 +309,26 @@ function renderLeaderboard(data){
  if(me&&!players.some(p=>p.isMe)){rows+='<div class="leader-self-label">ТВОЁ МЕСТО В РЕЙТИНГЕ</div>'+renderPlayer(me,(myRank||0)-1)}
  list.innerHTML=rows;
 }
-document.querySelectorAll('[data-leader-mode]').forEach(b=>b.addEventListener('click',()=>{leaderboardMode=b.dataset.leaderMode;if(window.__leaderboardData)renderLeaderboard(window.__leaderboardData)}));
+async function loadClanLeaderboard(force=false){
+ const list=$('leaderboardList');
+ if(leaderboardMode!=='clans')return;
+ if(!window.fnat1kLoadClanTop){$('leaderboardCount').textContent='Клановый рейтинг пока недоступен';list.innerHTML='<div class="note">Обнови игру и попробуй снова.</div>';return}
+ $('leaderboardCount').textContent='Загружаем кланы...';$('myRank').textContent='Рейтинг по сумме тапов всех участников';
+ try{
+  const clans=await window.fnat1kLoadClanTop();
+  if(leaderboardMode!=='clans')return;
+  $('leaderboardCount').textContent='Кланов в рейтинге: '+fmt(clans.length);
+  $('myRank').textContent='Очки клана = сумма тапов участников';
+  $('leaderboardFoot').textContent='🐾 Каждый тап участника усиливает общий клан. Уровень растёт автоматически.';
+  if(!clans.length){list.innerHTML='<div class="note">Пока нет созданных кланов. Создай первый!</div>';return}
+  list.innerHTML=clans.map((c,i)=>{
+   const level=Number(c.level)||1,points=Number(c.points??c.taps)||0,next=Number(c.nextLevelTaps)||0,progress=Math.max(0,Math.min(100,Number(c.progress)||0));
+   const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1);
+   return '<div class="upgrade clan-leader-row"><div class="rank">'+medal+'</div><div class="up-info"><b>'+escapeLeaderboardText(c.name)+' <span class="clan-rank-tag">['+escapeLeaderboardText(c.tag)+']</span></b><small>Уровень '+level+' · '+fmt(c.memberCount)+' / 30 участников</small><div class="clan-rank-progress"><i style="width:'+progress+'%"></i></div><small>'+fmt(points)+' очков · '+(next?fmt(next)+' до следующего уровня':'максимальный уровень')+'</small></div><div class="leader-score"><b>'+fmt(points)+'</b><small>очков</small></div></div>';
+  }).join('');
+ }catch(e){$('leaderboardCount').textContent='Ошибка рейтинга';list.innerHTML='<div class="note">'+escapeLeaderboardText(e.message)+'</div>'}
+}
+document.querySelectorAll('[data-leader-mode]').forEach(b=>b.addEventListener('click',()=>{leaderboardMode=b.dataset.leaderMode;if(leaderboardMode==='clans')loadClanLeaderboard(true);else if(window.__leaderboardData)renderLeaderboard(window.__leaderboardData)}));
 async function loadLeaderboard(force=false){
  if(!tg?.initData){$('leaderboardCount').textContent='Открой игру через Telegram';$('leaderboardList').innerHTML='<div class="note">Для общего рейтинга нужно открыть Mini App из Telegram.</div>';return}
  if(leaderboardLoaded&&!force)return;
@@ -315,7 +336,7 @@ async function loadLeaderboard(force=false){
  try{const r=await leaderboardCall();if(!r.ok)throw new Error('Leaderboard HTTP '+r.status);const data=await r.json();window.__leaderboardData=data;renderLeaderboard(data);leaderboardLoaded=true}
  catch(e){console.warn('FNAT1K leaderboard failed:',e);$('leaderboardCount').textContent='Не удалось загрузить рейтинг';$('leaderboardList').innerHTML='<div class="note">Проверь подключение и попробуй обновить.</div>'}
 }
-$('refreshLeaderboard')?.addEventListener('click',()=>loadLeaderboard(true));
+$('refreshLeaderboard')?.addEventListener('click',()=>leaderboardMode==='clans'?loadClanLeaderboard(true):loadLeaderboard(true));
 $('openAdminPanel')?.addEventListener('click',()=>{if(!isAdmin)return;$('profile').classList.remove('active');$('adminPanel').classList.add('active');loadAdminHistory();loadAdminStats()});
 $('backToProfile')?.addEventListener('click',()=>{$('adminPanel').classList.remove('active');$('profile').classList.add('active')});
 function adminEsc(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
