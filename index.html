@@ -326,7 +326,7 @@ async function loadClanLeaderboard(force=false){
   list.innerHTML=clans.map((c,i)=>{
    const points=Number(c.points??c.taps)||0,li=getClanLevel(points),level=li.level,next=li.next,progress=li.progress;
    const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1);
-   return '<div class="upgrade clan-leader-row"><div class="rank">'+medal+'</div><div class="up-info"><b>'+escapeLeaderboardText(c.name)+' <span class="clan-rank-tag">['+escapeLeaderboardText(c.tag)+']</span></b><small>Уровень '+level+' · '+fmt(c.memberCount)+' / 30 участников</small><div class="clan-rank-progress"><i style="width:'+progress+'%"></i></div><small>'+fmt(points)+' очков · '+(next?fmt(next)+' до следующего уровня':'максимальный уровень')+'</small></div><div class="leader-score"><b>'+fmt(points)+'</b><small>очков</small></div></div>';
+   return '<div class="upgrade clan-leader-row"><div class="rank">'+medal+'</div><div class="up-info"><b>'+escapeLeaderboardText(c.name)+' <span class="clan-rank-tag">['+escapeLeaderboardText(c.tag)+']</span></b><small>Уровень '+level+' · '+fmt(c.memberCount)+' / 30 участников</small><div class="clan-rank-progress"><i style="width:'+progress+'%"></i></div><small>'+fmt(points)+' очков · '+(next?fmt(Math.max(0,next-points))+' до следующего уровня':'максимальный уровень')+'</small></div><div class="leader-score"><b>'+fmt(points)+'</b><small>очков</small></div></div>';
   }).join('');
  }catch(e){$('leaderboardCount').textContent='Ошибка рейтинга';list.innerHTML='<div class="note">'+escapeLeaderboardText(e.message)+'</div>'}
 }
