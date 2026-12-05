@@ -309,6 +309,8 @@ function renderLeaderboard(data){
  if(me&&!players.some(p=>p.isMe)){rows+='<div class="leader-self-label">ТВОЁ МЕСТО В РЕЙТИНГЕ</div>'+renderPlayer(me,(myRank||0)-1)}
  list.innerHTML=rows;
 }
+const clanLevelThresholds=[0,10000,35000,80000,160000,300000,500000,800000,1200000,1800000,2600000,3600000,5000000,7000000,10000000,14000000,20000000,28000000,40000000,60000000];
+function getClanLevel(points){const taps=Math.max(0,Number(points)||0);let level=1;for(let i=1;i<clanLevelThresholds.length;i++){if(taps>=clanLevelThresholds[i])level=i+1;else break;}const current=clanLevelThresholds[level-1],next=clanLevelThresholds[level]||0;return {level,progress:next?Math.max(0,Math.min(100,(taps-current)/(next-current)*100)):100,next};}
 async function loadClanLeaderboard(force=false){
  const list=$('leaderboardList');
  if(leaderboardMode!=='clans')return;
@@ -322,7 +324,7 @@ async function loadClanLeaderboard(force=false){
   $('leaderboardFoot').textContent='🐾 Каждый тап участника усиливает общий клан. Уровень растёт автоматически.';
   if(!clans.length){list.innerHTML='<div class="note">Пока нет созданных кланов. Создай первый!</div>';return}
   list.innerHTML=clans.map((c,i)=>{
-   const level=Number(c.level)||1,points=Number(c.points??c.taps)||0,next=Number(c.nextLevelTaps)||0,progress=Math.max(0,Math.min(100,Number(c.progress)||0));
+   const points=Number(c.points??c.taps)||0,li=getClanLevel(points),level=li.level,next=li.next,progress=li.progress;
    const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1);
    return '<div class="upgrade clan-leader-row"><div class="rank">'+medal+'</div><div class="up-info"><b>'+escapeLeaderboardText(c.name)+' <span class="clan-rank-tag">['+escapeLeaderboardText(c.tag)+']</span></b><small>Уровень '+level+' · '+fmt(c.memberCount)+' / 30 участников</small><div class="clan-rank-progress"><i style="width:'+progress+'%"></i></div><small>'+fmt(points)+' очков · '+(next?fmt(next)+' до следующего уровня':'максимальный уровень')+'</small></div><div class="leader-score"><b>'+fmt(points)+'</b><small>очков</small></div></div>';
   }).join('');
