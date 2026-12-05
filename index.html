@@ -535,7 +535,7 @@ render();renderDailyGifts();save();checkAdmin().then(()=>syncCloud()).then(()=>{
   }});
   const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
   const keys=Object.keys(map).sort((a,b)=>b.length-a.length);
-  const pattern=new RegExp(keys.map(x=>x.replace(/[.*+?^\${}()|[\]\\]/g,'\\</script><script src="/clans.js"></script>')).join('|'),'gu');
+  const pattern=new RegExp(keys.join('|'),'gu');
   for(const node of nodes){
    const value=node.nodeValue,frag=document.createDocumentFragment();let last=0,m;pattern.lastIndex=0;
    while((m=pattern.exec(value))){if(m.index>last)frag.append(document.createTextNode(value.slice(last,m.index)));
