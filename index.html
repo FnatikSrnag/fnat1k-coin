@@ -597,7 +597,7 @@ $('openCloudyCase').addEventListener('click',()=>{
  if((Number(s.coins)||0)<228){tg?.showAlert?.('Для открытия Пасмурного кейса нужно 228 монет.');return}
  caseOpening=true;$('openCloudyCase').disabled=true;
  const weightedColors=['red','yellow','green','purple','brown'].flatMap(x=>Array(19).fill(x)).concat(Array(5).fill('gold'));const color=weightedColors[Math.floor(Math.random()*100)],v=dogVariants[color];
- const winningIndex=27,reel=Array.from({length:winningIndex+1},()=>weightedColors[Math.floor(Math.random()*weightedColors.length)]);reel[winningIndex]=color;
+ const winningIndex=24+Math.floor(Math.random()*17),reel=Array.from({length:46},()=>weightedColors[Math.floor(Math.random()*weightedColors.length)]);reel[winningIndex]=color;
  renderCaseReel(reel);$('caseResult').textContent='Кейс открывается… Следи за лентой!';
  s.coins-=228;
  const item={id:'dog_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,9),color,obtainedAt:new Date().toISOString()};
@@ -620,7 +620,7 @@ $('openTaksaCase').addEventListener('click',()=>{
  const roll=Math.random()*100;
  const color=roll<45?'honey':roll<75?'sapphire':roll<90?'tiger':roll<98?'royal':'phantom';
  const v=dogVariants[color],weighted=taksaWeights.flatMap((x,i)=>Array([45,30,15,8,2][i]).fill(x));
- const winningIndex=27,reel=Array.from({length:winningIndex+1},()=>weighted[Math.floor(Math.random()*weighted.length)]);
+ const winningIndex=24+Math.floor(Math.random()*17),reel=Array.from({length:46},()=>weighted[Math.floor(Math.random()*weighted.length)]);
  reel[winningIndex]=color;
  renderTaksaReel(reel);$('taksaCaseResult').textContent='Такса Кейс открывается…';
  s.coins-=1489;
