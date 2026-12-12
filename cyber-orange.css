@@ -218,3 +218,45 @@ body.home-screen nav{position:fixed!important}
  body.home-screen .home-skins-button{padding:6px 9px!important}
  body.home-screen .level-widget{margin-bottom:0!important}
 }
+
+/* Follow-up fit and navigation corrections */
+body nav,body.home-screen nav,main.app nav{
+ background:linear-gradient(180deg,rgba(35,19,11,.99),rgba(9,7,6,.99))!important;
+ background-color:#100b08!important;border-top:1px solid #87421f!important;
+ box-shadow:0 -8px 26px #000d,0 -1px 18px #ff5a1230!important;color:#f8e9dc!important;
+}
+body nav button,body.home-screen nav button{color:#b18b73!important;background:transparent!important}
+body nav button.active,body.home-screen nav button.active{color:#ff963e!important;background:linear-gradient(180deg,#4a210f99,#ff5a121c)!important}
+body.home-screen main.app{padding:5px 12px calc(76px + env(safe-area-inset-bottom))!important;gap:0!important}
+body.home-screen .brand{padding-top:2px!important;margin:0!important;line-height:1.05!important;font-size:11px!important;letter-spacing:3px!important}
+body.home-screen .brand:before,body.home-screen .brand:after{display:none!important;content:none!important}
+body.home-screen .top-balance-row{margin-top:5px!important;padding:7px 11px!important;min-height:54px!important}
+body.home-screen .stats{margin-top:6px!important}
+body.home-screen .stat{padding-top:7px!important;padding-bottom:7px!important}
+body.home-screen .stat:before{margin-top:-7px!important;margin-bottom:5px!important}
+body.home-screen .sponsor-card{max-height:44px!important;min-height:0!important;margin:5px 0 0!important;padding:5px 9px!important;overflow:hidden!important}
+body.home-screen .sponsor-label{font-size:8px!important}
+body.home-screen .sponsor-title,body.home-screen .sponsor-description,body.home-screen .sponsor-cta,body.home-screen .sponsor-disclaimer{display:none!important}
+body.home-screen .dog-zone{margin:5px 0 0!important;padding:4px 4px 5px!important;gap:4px!important;min-height:0!important;overflow:hidden!important;justify-content:space-evenly!important}
+body.home-screen .home-skins-button{align-self:flex-end!important;padding:5px 8px!important;font-size:9px!important;flex:0 0 auto!important}
+body.home-screen .level-widget{flex:0 1 auto!important;min-height:0!important;padding:0 5px!important}
+body.home-screen .level-meta{font-size:9px!important;margin-bottom:4px!important}
+body.home-screen .level-track{height:7px!important}
+body.home-screen .dog-zone .dog{width:min(min(62vw,225px),26dvh)!important;height:min(min(62vw,225px),26dvh)!important;max-width:100%!important;max-height:26dvh!important;flex:0 1 auto!important;min-height:0!important;min-width:0!important;padding:8px!important;border-width:5px!important}
+body.home-screen .tap-hint{position:relative!important;bottom:auto!important;flex:0 0 auto!important;font-size:9px!important}
+body.home-screen .dog-zone>*{max-width:100%}
+body.home-screen nav{min-height:66px!important;padding:6px 6px max(7px,env(safe-area-inset-bottom))!important}
+body.home-screen nav button{min-height:45px!important;font-size:9px!important}
+body.home-screen nav button span{font-size:18px!important;margin-bottom:1px!important}
+@media(max-height:740px){
+ body.home-screen .dog-zone .dog{width:min(min(55vw,195px),22dvh)!important;height:min(min(55vw,195px),22dvh)!important;max-height:22dvh!important}
+ body.home-screen .top-balance-row{min-height:49px!important;padding:6px 9px!important}
+ body.home-screen .stats{margin-top:4px!important}
+ body.home-screen .dog-zone{margin-top:3px!important;gap:2px!important}
+ body.home-screen .home-skins-button{padding:4px 7px!important}
+}
+@media(max-height:620px){
+ body.home-screen .brand{display:none!important}
+ body.home-screen .dog-zone .dog{width:min(min(48vw,165px),19dvh)!important;height:min(min(48vw,165px),19dvh)!important;max-height:19dvh!important}
+ body.home-screen .sponsor-card{display:none!important}
+}
