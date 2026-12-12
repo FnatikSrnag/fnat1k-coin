@@ -1,0 +1,24 @@
+name: Validate frontend JavaScript
+on:
+  push:
+    branches: [main]
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Parse inline scripts in index.html
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script\\s*>/gi)]
+            .map(match => match[1]).filter(code => code.trim());
+          if (!scripts.length) throw new Error('No inline scripts found');
+          scripts.forEach((code, index) => new vm.Script(code, { filename: 'index.html:inline-script-' + (index + 1) }));
+          console.log('Parsed ' + scripts.length + ' inline script(s) successfully.');
+          NODE
