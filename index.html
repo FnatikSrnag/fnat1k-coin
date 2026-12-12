@@ -362,6 +362,7 @@ async function registerPlayer(){return callSupabaseFunction(REGISTER_FUNCTION,{}
 async function leaderboardCall(){return callSupabaseFunction(LEADERBOARD_FUNCTION,{})}async function adminCall(payload){return callSupabaseFunction(ADMIN_FUNCTION,payload)}async function checkAdmin(){if(!tg?.initData)return;try{const r=await adminCall({action:'check'});if(!r.ok)throw new Error('Admin check HTTP '+r.status);const data=await r.json();isAdmin=data.isAdmin===true;$('adminEntry').style.display=isAdmin?'flex':'none';if(isAdmin){registerAdminSkin()} }catch(e){isAdmin=false;$('adminEntry').style.display='none';console.warn('FNAT1K admin check failed:',e)}}function registerAdminSkin(){if(!skins.some(x=>x.id==='zxc_ghoul'))skins.push({id:'zxc_ghoul',name:'ZXC — Токийский гуль',icon:'🩸',type:'admin',filter:'contrast(1.12) saturate(.82)',multiplier:1000,accessory:'<path d="M65 87 Q80 56 113 62 Q150 56 168 88 L160 117 Q139 135 114 130 Q87 136 70 116Z" fill="#151015" stroke="#050407" stroke-width="5"/><path d="M77 91 Q92 78 106 91 L101 104 Q89 109 78 101Z M123 91 Q140 77 155 91 L151 103 Q138 110 126 103Z" fill="#a20e20" stroke="#ff3448" stroke-width="3"/><path d="M107 110 L120 110 L117 129 L109 129Z" fill="#ded2c9"/><path d="M82 153 Q111 174 148 153 L141 215 Q111 232 84 213Z" fill="#101015" stroke="#050407" stroke-width="4"/><path d="M89 164 L111 180 L139 164" fill="none" stroke="#9d1427" stroke-width="5"/><text x="112" y="205" text-anchor="middle" class="admin-ghoul-label">ZXC</text><path d="M73 80 Q51 92 62 126 M158 80 Q181 94 166 128" fill="none" stroke="#b5122a" stroke-width="5" stroke-linecap="round"/>'})}function applyAdminSkin(){if(!isAdmin)return;registerAdminSkin();if(!Array.isArray(s.ownedSkins))s.ownedSkins=[];if(!s.ownedSkins.includes('zxc_ghoul'))s.ownedSkins.push('zxc_ghoul');s.activeSkin='zxc_ghoul'}
 let cloudSaveInFlight=false,cloudSavePending=false,lastCloudSaveAt=0;function queueCloudSave(){if(!cloudReady||!tg?.initData)return;cloudSavePending=true;if(cloudTimer||cloudSaveInFlight)return;const wait=Math.max(0,5000-(Date.now()-lastCloudSaveAt));cloudTimer=setTimeout(async()=>{cloudTimer=null;if(cloudSaveInFlight)return;cloudSaveInFlight=true;const snapshot=JSON.parse(JSON.stringify(s));try{const r=await cloudCall({action:'save',saveData:snapshot});if(!r.ok)throw new Error('Cloud save HTTP '+r.status);const result=await r.json();if(result.save){const newerCoins=s.coins-snapshot.coins,newerTaps=s.taps-snapshot.taps,newerSeason=s.seasonTaps-snapshot.seasonTaps;s.coins=Math.max(0,Number(result.save.coins)||0)+newerCoins;s.taps=Math.max(0,Number(result.save.taps)||0)+newerTaps;s.seasonTaps=Math.max(0,Number(result.save.seasonTaps)||0)+newerSeason;if(s.tapLvl===snapshot.tapLvl){s.tapLvl=Number(result.save.tapLvl)||0;s.tapPower=Math.max(5,Number(result.save.tapPower)||5)}if(JSON.stringify(s.business)===JSON.stringify(snapshot.business))s.business=result.save.business||{};render();cloudSavePending=newerTaps!==0||newerCoins!==0}else cloudSavePending=false;lastCloudSaveAt=Date.now()}catch(e){console.warn('FNAT1K cloud save failed:',e);cloudSavePending=true}finally{cloudSaveInFlight=false;if(cloudSavePending)queueCloudSave()}},wait)}
 let leaderboardLoaded=false;
+let leaderboardPromise=null;
 function escapeLeaderboardText(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 let leaderboardMode='season';
 function renderLeaderboard(data){
@@ -417,10 +418,30 @@ async function loadClanLeaderboard(force=false){
 document.querySelectorAll('[data-leader-mode]').forEach(b=>b.addEventListener('click',()=>{leaderboardMode=b.dataset.leaderMode;if(leaderboardMode==='clans')loadClanLeaderboard(true);else if(window.__leaderboardData)renderLeaderboard(window.__leaderboardData)}));
 async function loadLeaderboard(force=false){
  if(!tg?.initData){$('leaderboardCount').textContent='Открой игру через Telegram';$('leaderboardList').innerHTML='<div class="note">Для общего рейтинга нужно открыть Mini App из Telegram.</div>';return}
- if(leaderboardLoaded&&!force)return;
+ if(leaderboardMode==='clans'){return loadClanLeaderboard(force)}
+ if(leaderboardLoaded&&!force&&window.__leaderboardData){renderLeaderboard(window.__leaderboardData);return}
+ if(leaderboardPromise&&!force){return leaderboardPromise}
  $('leaderboardCount').textContent='Загружаем игроков...';
- try{const r=await leaderboardCall();if(!r.ok)throw new Error('Leaderboard HTTP '+r.status);const data=await r.json();window.__leaderboardData=data;renderLeaderboard(data);leaderboardLoaded=true}
- catch(e){console.warn('FNAT1K leaderboard failed:',e);$('leaderboardCount').textContent='Не удалось загрузить рейтинг';$('leaderboardList').innerHTML='<div class="note">Проверь подключение и попробуй обновить.</div>'}
+ $('leaderboardList').innerHTML='<div class="note">Подключаем рейтинг игроков…</div>';
+ leaderboardPromise=(async()=>{
+  try{
+   const r=await leaderboardCall();
+   if(!r.ok)throw new Error('Leaderboard HTTP '+r.status);
+   const data=await r.json();
+   if(!data||typeof data!=='object')throw new Error('Некорректный ответ рейтинга');
+   window.__leaderboardData=data;
+   leaderboardLoaded=true;
+   if(currentTab==='leaderboard'&&leaderboardMode!=='clans')renderLeaderboard(data);
+   return data;
+  }catch(e){
+   console.warn('FNAT1K leaderboard failed:',e);
+   leaderboardLoaded=false;
+   $('leaderboardCount').textContent='Не удалось загрузить рейтинг';
+   $('leaderboardList').innerHTML='<div class="note">Не получилось загрузить рейтинг. Нажми «Обновить» или открой вкладку ещё раз.</div>';
+   return null;
+  }finally{leaderboardPromise=null}
+ })();
+ return leaderboardPromise;
 }
 $('refreshLeaderboard')?.addEventListener('click',()=>leaderboardMode==='clans'?loadClanLeaderboard(true):loadLeaderboard(true));
 $('openAdminPanel')?.addEventListener('click',()=>{if(!isAdmin)return;$('profile').classList.remove('active');$('adminPanel').classList.add('active');loadAdminHistory();loadAdminStats()});
@@ -608,13 +629,22 @@ function showTab(tab){
  currentTab=tab;
  const home=tab==='home';
  document.body.classList.toggle('home-screen',home);
- document.querySelectorAll('main .section').forEach(section=>section.classList.toggle('active',section.id===tab));
+ document.querySelectorAll('main .section').forEach(section=>{
+  const active=section.id===tab;
+  section.classList.toggle('active',active);
+  section.style.display=active?'block':'none';
+  section.setAttribute('aria-hidden',active?'false':'true');
+ });
  const balanceRow=document.querySelector('.top-balance-row');if(balanceRow)balanceRow.style.display=home?'flex':'none';
  ['stats','dailyEntry','sponsorCard','dogZone'].forEach(id=>{const el=$(id);if(el)el.style.display=home?(id==='sponsorCard'?(el.querySelector('.sponsor-title')?.textContent?'block':'none'):'flex'):'none'});
  document.querySelectorAll('nav [data-tab]').forEach(button=>button.classList.toggle('active',button.dataset.tab===(tab==='inventory'?'profile':tab)));
- if(tab==='leaderboard')loadLeaderboard();
+ if(tab==='leaderboard'){
+  const section=$('leaderboard');
+  if(section){section.style.display='block';section.classList.add('active');}
+  loadLeaderboard();
+ }
  if(tab==='tasks'||tab==='skins'||tab==='upgrades'||tab==='inventory'||tab==='cases'){heavyRenderKey='';render();}
- window.scrollTo(0,0);
+ window.scrollTo({top:0,left:0,behavior:'instant'});
 }
 document.querySelector('nav')?.addEventListener('click',e=>{const button=e.target.closest('button[data-tab]');if(!button)return;showTab(button.dataset.tab)});
 
